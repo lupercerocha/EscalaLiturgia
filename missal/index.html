@@ -62,6 +62,7 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mu
 .hide{display:none!important}
 .lit .lt{margin:6px 0;color:var(--wine)}.lbody p{margin:.6em 0;line-height:1.55}.refrao{border-left:4px solid var(--gold);padding-left:10px;margin:8px 0}
 a.btn{display:inline-block}
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;grid-column:1/-1}.subtabs .tab{flex:1;white-space:nowrap}#lpan{grid-column:1/-1}
 textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 .foot{font-size:.8rem;color:var(--mut)}
 </style>
@@ -436,10 +437,16 @@ async function drawLit(r){
     const L=j.leituras||{},a=j.antifonas||{};
     checkDiv(r,j);
     box.innerHTML=head+`<section class="card full"><h3 style="margin:0">${esc(j.liturgia||'')}</h3><div class="chips" style="margin-top:6px"><span class="chip">Cor: ${esc(j.cor||'')}</span><span class="chip">Fonte: Canção Nova</span></div></section>`
-      +litBlock('1ª Leitura',L.primeiraLeitura)+litBlock('Salmo',L.salmo,true)+litBlock('2ª Leitura',L.segundaLeitura)+litBlock('Evangelho',L.evangelho)
-      +((a.entrada||a.comunhao)?`<section class="card full"><h2>Antífonas</h2>${a.entrada?`<h4 class="lt">Entrada</h4><div class="lbody">${paras(a.entrada)}</div>`:''}${a.comunhao?`<h4 class="lt">Comunhão</h4><div class="lbody">${paras(a.comunhao)}</div>`:''}</section>`:'')
+      +'<div class="subtabs full" id="lsub"></div><div id="lpan" class="full"></div>'
       +`<section class="card full"><p class="foot">Texto da liturgia obtido online e guardado neste aparelho para uso sem internet. Confira sempre com o lecionário e a CNBB.</p></section>`;
     $('#az-').onclick=()=>sz(-.1);$('#az+').onclick=()=>sz(.1);
+    const P=[['1ª Leitura',litBlock('1ª Leitura',L.primeiraLeitura)],['Salmo',litBlock('Salmo',L.salmo,true)],['2ª Leitura',litBlock('2ª Leitura',L.segundaLeitura)],['Evangelho',litBlock('Evangelho',L.evangelho)],
+      ['Antífonas',(a.entrada||a.comunhao)?`<section class="card"><h2>Antífonas</h2>${a.entrada?`<h4 class="lt">Entrada</h4><div class="lbody" style="font-size:${LITSZ}rem">${paras(a.entrada)}</div>`:''}${a.comunhao?`<h4 class="lt">Comunhão</h4><div class="lbody" style="font-size:${LITSZ}rem">${paras(a.comunhao)}</div>`:''}</section>`:'']].filter(x=>x[1]);
+    let cur=LS.get('mm_ltab','Evangelho');if(!P.some(x=>x[0]===cur))cur=P[0]?P[0][0]:'';
+    const showT=()=>{$('#lsub').innerHTML=P.map(x=>`<button class="tab ${x[0]===cur?'on':''}" data-lt="${x[0]}">${x[0]}</button>`).join('');
+      $('#lpan').innerHTML=(P.find(x=>x[0]===cur)||['',''])[1];
+      document.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{cur=b.dataset.lt;LS.set('mm_ltab',cur);showT()})};
+    showT();
   }catch(e){
     if(tok!==LITTOK)return;
     const motivo=esc(e&&e.message||'erro');
