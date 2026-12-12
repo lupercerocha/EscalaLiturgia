@@ -328,6 +328,7 @@ function renderMarcar(r,k){
    <h3>${r.titulo}</h3>
    <div class="chips"><span class="chip"><b></b>Cor: ${r.cor}</span><span class="chip">${r.kind}</span><span class="chip">Glória: ${r.gloria?'sim':'não'}</span><span class="chip">Creio: ${r.creio?'sim':'não'}</span><span class="chip">Ano ${r.ano}${dow(r.data)===0?'':' · Ciclo '+r.ciclo}</span></div>
   </section>`;
+  if(dow(r.data)===6){h+=`<section class="card full"><h2>Missa de sábado</h2><label class="ck" style="font-size:1rem;color:var(--ink)"><input type="checkbox" id="vig" ${r.vig?'checked':''}> Missa vespertina (após as 17h): usar a missa do domingo</label><p class="foot">Vale só para este dia. O padrão para todos os sábados fica na aba Dados.</p></section>`}
   if(r.avisos.length||r.opcao){h+=`<section class="card full"><h2>Avisos</h2>`+r.avisos.map(a=>`<div class="aviso">${a}</div>`).join('')+'</section>'}
   h+=`<section class="card"><h2>Fitas, na ordem de uso</h2>`;
   rb.forEach(x=>{h+=`<div class="fita"><div><div class="rib">${x.fita}</div></div><div><h4>${x.t}</h4><p>${x.n}</p>${calBox(x)}<label class="ck"><input type="checkbox" data-ck="${x.id}" ${done[x.id]?'checked':''}> já marquei</label></div>${pgBlock(x)}</div>`});
@@ -370,7 +371,7 @@ function renderMissa(r,k){
 /* ---------- render: semana ---------- */
 function renderSemana(dt){
   let h='<section class="card full"><h2>Próximos 7 dias · toque para abrir</h2>';
-  for(let i=0;i<7;i++){const x=addDays(dt,i),r=describe(x),k=iso(x),f=pageOf(r.form),pc=prefChoice(r,k),bc=benChoice(r,k);
+  for(let i=0;i<7;i++){const x=addDays(dt,i),r=descDia(x),k=iso(x),f=pageOf(r.form),pc=prefChoice(r,k),bc=benChoice(r,k);
     h+=`<div class="dia" data-go="${k}"><i style="background:${COR[r.cor]}"></i><div><b>${cap(PT_DOW[dow(x)]).slice(0,3)} ${x.getUTCDate()}/${x.getUTCMonth()+1}</b> · ${r.titulo}<br><span>${r.kind} · ${r.cor}</span></div><span style="text-align:right">form. ${f.p||'?'}<br>pref. ${pc?pc.p:'?'} · bên. ${bc?bc.p:'?'}</span></div>`}
   return h+'</section>';
 }
@@ -378,7 +379,8 @@ function renderSemana(dt){
 /* ---------- render: dados ---------- */
 function renderDados(){
   const ents=Object.entries(PAG);
-  return `<section class="card"><h2>Páginas que você calibrou</h2>${ents.length?ents.map(([k,v])=>`<div class="row"><b>${k}</b> → p. ${v} <button class="btn" data-del="${k}">remover</button></div>`).join(''):'<p class="foot">Nenhuma ainda. Quando o app mostrar "calibrar", salve a página e ela fica gravada neste aparelho.</p>'}</section>
+  return `<section class="card"><h2>Padrão dos sábados</h2><label class="ck" style="font-size:1rem;color:var(--ink)"><input type="checkbox" id="padvig" ${CFG.vig!==false?'checked':''}> Sábado = missa vespertina do domingo (após as 17h)</label><p class="foot">Ligado: o sábado mostra o formulário, o prefácio e a bênção do domingo seguinte. Em cada sábado você ainda pode mudar só aquele dia na aba Marcar.</p></section>
+  <section class="card"><h2>Páginas que você calibrou</h2>${ents.length?ents.map(([k,v])=>`<div class="row"><b>${k}</b> → p. ${v} <button class="btn" data-del="${k}">remover</button></div>`).join(''):'<p class="foot">Nenhuma ainda. Quando o app mostrar "calibrar", salve a página e ela fica gravada neste aparelho.</p>'}</section>
   <section class="card"><h2>Copiar / restaurar dados</h2><textarea id="bk">${JSON.stringify({pag:PAG,esc:ESC})}</textarea><div class="row" style="margin-top:6px"><button class="btn" id="cp">Copiar</button><button class="btn pri" id="rs">Restaurar do texto</button></div></section>
   <section class="card full"><h2>Fontes e limites desta versão</h2><p class="foot">Páginas marcadas ✓ vieram do índice, das fotos e dos folhetos conferidos com o seu Missal Romano, 3ª edição típica (Edições CNBB, 2023). Esta versão cobre bem o Advento e o Natal; nos demais tempos ela calcula a celebração, a cor, o Glória/Creio, os prefácios e as bênçãos, mas pede que você calibre a página do formulário do dia. O santoral cobre dezembro, janeiro e as principais solenidades e festas. Os textos das orações não são reproduzidos: o app só aponta as páginas do livro.</p></section>`;
 }
@@ -386,8 +388,14 @@ function renderDados(){
 /* ---------- controle ---------- */
 let cur=new Date(); const local=()=>new Date(cur.toLocaleDateString('en-CA')+'T00:00:00Z');
 let day=D(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
+let CFG=LS.get('mm_cfg',{vig:true,dias:{}});
+const isVig=(dt)=>dow(dt)===6&&((CFG.dias&&CFG.dias[iso(dt)]!=null)?CFG.dias[iso(dt)]:CFG.vig!==false);
+function descDia(dt){
+  if(isVig(dt)){const r=describe(addDays(dt,1));r.data=dt;r.vig=true;
+    r.avisos.unshift('Sábado à noite (após as 17h): missa vespertina do domingo, com o formulário, o Glória e o Creio do domingo. Para missa de dia de semana, desligue a opção abaixo.');return r}
+  const r=describe(dt);r.vig=false;return r}
 function draw(){
-  const r=describe(day),k=iso(day);
+  const r=descDia(day),k=iso(day);
   $('#dt').value=k;
   $('#v-marcar').innerHTML=renderMarcar(r,k);
   $('#v-missa').innerHTML=renderMissa(r,k);
@@ -399,6 +407,8 @@ function wire(r,k){
   document.querySelectorAll('[data-ck]').forEach(e=>e.onchange=()=>{DONE[k]=DONE[k]||{};DONE[k][e.dataset.ck]=e.checked;LS.set('mm_done',DONE)});
   document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const v=parseInt(document.getElementById('c-'+b.dataset.save).value,10);if(v>0&&v<1300){PAG[b.dataset.save]=v;LS.set('mm_pag',PAG);draw()}});
   const set=(f,v)=>{ESC[k]=ESC[k]||{};ESC[k][f]=v;LS.set('mm_esc',ESC);draw()};
+  const vg=$('#vig');if(vg)vg.onchange=()=>{CFG.dias=CFG.dias||{};CFG.dias[k]=vg.checked;LS.set('mm_cfg',CFG);draw()};
+  const pv=$('#padvig');if(pv)pv.onchange=()=>{CFG.vig=pv.checked;LS.set('mm_cfg',CFG);draw();show('dados')};
   $('#sel-oe').onchange=e=>set('oe',e.target.value||null);
   $('#sel-pref').onchange=e=>set('pref',parseInt(e.target.value,10));
   $('#sel-ben').onchange=e=>set('ben',parseInt(e.target.value,10));
