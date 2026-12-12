@@ -18,50 +18,57 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Montserrat,s
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:10px 12px}
-.logo{height:46px;width:auto;display:block}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);padding:8px 12px 10px}
+.logo{height:32px;width:auto;display:block}
 .brand{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
-.brand h1{margin:0;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;font-weight:700}
-.brand small{color:var(--gold);display:block;font-size:.66rem;letter-spacing:.08em}
-.dates{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.dates input,.dates button,select,input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-.dates button,.tab,.btn{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-weight:500}
-header .dates button,header .tab{color:#fff}
+.brand h1{margin:0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
+.brand small{display:none}
+.dates{display:flex;gap:6px;align-items:center;margin-top:8px}
+.dates input{flex:1;min-width:0}
+.dates input,select,input[type=number]{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+select{width:100%}
+.dates button,.tab,.btn{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap}
+header .dates button,header .tab{color:#fff;border-color:#ffffff40}
+.dates button.ic{width:30px;padding:5px 0;text-align:center}
 header .dates input{background:#fff;color:var(--ink)}
 header .tab.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .btn.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
 .tab.on{background:var(--wine);color:#fff;border-color:var(--wine)}
-.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
-main{padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;width:100%}
+.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+main{padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;width:100%}
 .full{grid-column:1/-1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-.card h2{margin:0 0 8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0;box-shadow:0 1px 2px #0d2b5f0d}
+.card h2{margin:0 0 6px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.i{width:18px;height:18px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--gold);font:italic 700 .7rem/1 Georgia,serif;padding:0;cursor:pointer;flex:none}
+.ib{flex-basis:100%;width:100%;margin:6px 0;padding:8px 10px;background:var(--bg);border-radius:10px;font-size:.8rem;line-height:1.45;color:var(--mut);text-transform:none;letter-spacing:0;font-weight:400}
+.row .ib{flex-basis:100%}
 .hero{border-left:10px solid var(--lit);display:grid;gap:6px}
-.hero h3{margin:0;font-size:1.5rem;line-height:1.2}
+.hero h3{margin:0;font-size:1.25rem;line-height:1.2;font-weight:700;color:var(--wine)}
 .hero .sub{color:var(--mut)}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;background:var(--bg)}
+.chip{border-radius:999px;padding:2px 9px;font-size:.75rem;background:var(--bg);font-weight:500}
 .chip b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lit);margin-right:6px;border:1px solid #0003}
-.aviso{border-left:4px solid var(--gold);background:var(--bg);padding:8px 10px;border-radius:6px;margin:6px 0;font-size:.92rem}
+.aviso{border-left:3px solid var(--gold);background:var(--bg);padding:6px 10px;border-radius:8px;margin:5px 0;font-size:.8rem}
 .aviso.w{border-color:var(--wine)}
-.fita{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.fita{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .fita:first-of-type{border-top:0}
-.rib{width:36px;height:56px;background:#9b1b2a;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:700;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);margin:0 auto}
+.rib{width:28px;height:42px;font-size:.85rem;background:#9b1b2a;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:700;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);margin:0 auto}
 .rib.et{background:#5a4a2a}
-.fita h4{margin:0;font-size:1.02rem}
-.fita p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
-.pg{font-size:1.9rem;font-weight:700;color:var(--wine);text-align:right;line-height:1}
+.fita h4{margin:0;font-size:.92rem;font-weight:600}
+.fita p{margin:1px 0 0;color:var(--mut);font-size:.76rem}
+.pg{font-size:1.6rem;font-weight:700;color:var(--wine);text-align:right;line-height:1}
 .pg small{display:block;font-size:.65rem;letter-spacing:.1em;color:var(--mut);font-weight:400}
 .badge{font-size:.68rem;padding:1px 7px;border-radius:999px;border:1px solid var(--ok);color:var(--ok);margin-left:4px;white-space:nowrap}
 .badge.q{border-color:var(--wine);color:var(--wine)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .cal{display:flex;gap:6px;align-items:center;margin-top:4px}
 .cal input{width:90px}
-label.ck{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mut);margin-top:4px}
-.step{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;align-items:center}
+label.ck{display:flex;gap:6px;align-items:center;font-size:.76rem;color:var(--mut);margin-top:3px}
+input[type=checkbox]{accent-color:var(--wine);width:15px;height:15px}
+.step{display:grid;grid-template-columns:28px 1fr auto;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;cursor:pointer;align-items:center}
 .step.done{opacity:.45;text-decoration:line-through}
-.step .n{width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.step h4{margin:0}.step p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.step .n{width:26px;height:26px;font-size:.8rem;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h4{margin:0;font-size:.92rem}.step p{margin:1px 0 0;color:var(--mut);font-size:.76rem}
 .dia{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
 .dia i{width:12px;height:12px;border-radius:50%;display:block}
 .dia span{font-size:.8rem;color:var(--mut)}
@@ -79,9 +86,9 @@ textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);col
     <div><h1>Marcação do Missal</h1><small>MISSAL ROMANO · 3ª ED. TÍPICA · CNBB 2023</small></div>
   </div>
   <div class="dates">
-    <button id="prev" title="Dia anterior">‹</button>
+    <button id="prev" class="ic" title="Dia anterior">‹</button>
     <input type="date" id="dt">
-    <button id="next" title="Próximo dia">›</button>
+    <button id="next" class="ic" title="Próximo dia">›</button>
     <button id="hoje">Hoje</button><button id="amanha">Amanhã</button>
   </div>
   <div class="tabs">
@@ -101,6 +108,8 @@ textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);col
 
 <script>
 /* ---------- utilidades ---------- */
+const inf=t=>`<button class="i" type="button" aria-label="Explicação">i</button><div class="ib hide">${t}</div>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.i');if(!b)return;const bx=b.nextElementSibling;if(bx&&bx.classList.contains('ib'))bx.classList.toggle('hide')});
 const PT_DOW=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const PT_MON=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const D=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
@@ -310,13 +319,13 @@ function prefChoice(r,k){const oe=oeChoice(k);if(oe&&oe.lock)return {...oe.pref,
 function benChoice(r,k){const i=(ESC[k]&&ESC[k].ben!=null)?ESC[k].ben:r.ben.def;return r.ben.opts[i]||r.ben.opts[0]||null}
 function ribbons(r,k){
   const L=[];const f=pageOf(r.form);
-  L.push({id:'form',t:r.form.label.startsWith('Próprio')?'Próprio dos Santos':'Formulário do dia',n:'Coleta, sobre as oferendas e depois da comunhão: a mesma fita nos 3 momentos.',page:f.p,src:f.src,form:r.form});
-  if(r.comum)L.push({id:'comum',t:'Comum dos santos',n:r.comum.label+(r.comum.soColeta?' — necessário (o formulário só tem a coleta).':' — confirme no formulário se falta alguma oração.'),page:null,custom:'comum-'+iso(r.data)});
-  L.push({id:'ord',t:'Ordinário (reserva)',n:'Ritos iniciais. O padre costuma fazer de cor; serve se ele pedir outra fórmula ou monição.',page:430,src:'índice'});
+  L.push({id:'form',t:r.form.label.startsWith('Próprio')?'Próprio dos Santos':'Formulário do dia',n:'Coleta · oferendas · depois da comunhão',page:f.p,src:f.src,form:r.form});
+  if(r.comum)L.push({id:'comum',t:'Comum dos santos',n:r.comum.label,page:null,custom:'comum-'+iso(r.data)});
+  L.push({id:'ord',t:'Ordinário (reserva)',n:'Reserva (ritos iniciais)',page:430,src:'índice'});
   const pc=prefChoice(r,k);
-  L.push({id:'pref',t:'Prefácio',n:pc?pc.l+(pc.oe?' — prefácio da própria Oração Eucarística escolhida.':''):'—',page:pc?pc.p:null,src:'índice'});
+  L.push({id:'pref',t:'Prefácio',n:pc?pc.l+(pc.oe?' · da OE':''):'—',page:pc?pc.p:null,src:'índice'});
   const bc=benChoice(r,k);
-  L.push({id:'ben',t:'Bênção final',n:bc?bc.l+'. Use se o padre pedir a bênção solene.':'—',page:bc?bc.p:null,src:'índice'});
+  L.push({id:'ben',t:'Bênção final',n:bc?bc.l:'—',page:bc?bc.p:null,src:'índice'});
   return L.map((x,i)=>({...x,fita:i+1}));
 }
 
@@ -329,7 +338,7 @@ function pgBlock(x){
 function calBox(x){
   if(x.page)return '';
   const key=x.form?x.form.key:x.custom;
-  return `<div class="cal"><input type="number" min="1" max="1260" placeholder="página" id="c-${key}"><button class="btn pri" data-save="${key}">Salvar</button></div><p style="margin:4px 0 0;font-size:.8rem;color:var(--mut)">${x.form&&x.form.label?'Abra o índice do missal, ache a página e salve: vale também para outros dias que usam o mesmo formulário.':'Anote a página do Comum quando achar.'}</p>`;
+  return `<div class="cal"><input type="number" min="1" max="1260" placeholder="página" id="c-${key}"><button class="btn pri" data-save="${key}">Salvar</button></div><div class="row" style="margin-top:2px;font-size:.72rem;color:var(--mut)">página a conferir ${inf(x.form&&x.form.label?'Abra o índice do missal, ache a página e salve. Ela vale também para outros dias que usam o mesmo formulário.':'Anote a página do Comum quando achar.')}</div>`;
 }
 function renderMarcar(r,k){
   const rb=ribbons(r,k),done=DONE[k]||{},oe=oeChoice(k)||OE[2];
@@ -340,26 +349,26 @@ function renderMarcar(r,k){
    <h3>${r.titulo}</h3><div id="diverg"></div>
    <div class="chips"><span class="chip"><b></b>Cor: ${r.cor}</span><span class="chip">${r.kind}</span><span class="chip">Glória: ${r.gloria?'sim':'não'}</span><span class="chip">Creio: ${r.creio?'sim':'não'}</span><span class="chip">Ano ${r.ano}${dow(r.data)===0?'':' · Ciclo '+r.ciclo}</span></div>
   </section>`;
-  if(dow(r.data)===6){h+=`<section class="card full"><h2>Missa de sábado</h2><label class="ck" style="font-size:1rem;color:var(--ink)"><input type="checkbox" id="vig" ${r.vig?'checked':''}> Missa vespertina (após as 17h): usar a missa do domingo</label><p class="foot">Vale só para este dia. O padrão para todos os sábados fica na aba Dados.</p></section>`}
-  if(r.avisos.length||r.opcao){h+=`<section class="card full"><h2>Avisos</h2>`+r.avisos.map(a=>`<div class="aviso">${a}</div>`).join('')+'</section>'}
-  h+=`<section class="card"><h2>Fitas, na ordem de uso</h2>`;
+  if(dow(r.data)===6){h+=`<section class="card full"><div class="row"><label class="ck" style="font-size:.85rem;color:var(--ink);margin:0"><input type="checkbox" id="vig" ${r.vig?'checked':''}> Missa vespertina (domingo)</label>${inf('Sábado após as 17h usa a missa do domingo. Vale só para este dia; o padrão de todos os sábados fica na aba Dados.')}</div></section>`}
+  if(r.avisos.length||r.opcao){h+=`<section class="card full">`+r.avisos.map(a=>`<div class="aviso">${a}</div>`).join('')+'</section>'}
+  h+=`<section class="card"><h2>Fitas · ordem de uso ${inf('Deixe as fitas para fora na ordem de uso, a 1ª mais acima. Use a fita só para sinalizar e abra com o dedo entre as folhas.')}</h2>`;
   rb.forEach(x=>{h+=`<div class="fita"><div><div class="rib">${x.fita}</div></div><div><h4>${x.t}</h4><p>${x.n}</p>${calBox(x)}<label class="ck"><input type="checkbox" data-ck="${x.id}" ${done[x.id]?'checked':''}> já marquei</label></div>${pgBlock(x)}</div>`});
-  h+=`<p class="foot">Dica: deixe as fitas para fora na ordem de uso (a 1ª mais acima). Use a fita só para sinalizar e abra com o dedo entre as folhas.</p></section>`;
+  h+=`</section>`;
   const oeP=o?o.p:null;
-  h+=`<section class="card"><h2>Etiquetas (sem fita)</h2>
-   <div class="fita"><div><div class="rib et">OE</div></div><div><h4>${o?o.l:'Oração Eucarística'}</h4><p>${o?'Etiqueta da oração escolhida.':'Pergunte ao padre qual vai usar e escolha abaixo.'} Nunca puxe a folha pela etiqueta.</p></div>${oeP?`<div class="pg">${oeP}<small>ÍNDICE ✓</small></div>`:'<div class="pg" style="font-size:1rem">a definir</div>'}</div>
-   <div class="fita"><div><div class="rib et">RC</div></div><div><h4>Rito da comunhão</h4><p>Última etiqueta; é a segunda abaixo da etiqueta da OE III.</p></div><div class="pg">569<small>CONFERIDO ✓</small></div></div>
-   <h2 style="margin-top:12px">Perguntar ao padre</h2>
+  h+=`<section class="card"><h2>Etiquetas ${inf('Sem fita. Nunca puxe a folha pela etiqueta. A etiqueta do Rito da comunhão é a segunda abaixo da etiqueta da OE III.')}</h2>
+   <div class="fita"><div><div class="rib et">OE</div></div><div><h4>${o?o.l:'Oração Eucarística'}</h4><p>${o?'Etiqueta':'Escolha abaixo'}</p></div>${oeP?`<div class="pg">${oeP}<small>ÍNDICE ✓</small></div>`:'<div class="pg" style="font-size:1rem">a definir</div>'}</div>
+   <div class="fita"><div><div class="rib et">RC</div></div><div><h4>Rito da comunhão</h4><p>Etiqueta</p></div><div class="pg">569<small>CONFERIDO ✓</small></div></div>
+   <h2 style="margin-top:10px">Perguntar ao padre</h2>
    <label>Oração Eucarística<br><select id="sel-oe"><option value="">— escolher —</option>${OE.map(x=>`<option value="${x.id}" ${chosenOE===x.id?'selected':''}>${x.l} (p. ${x.p})</option>`).join('')}</select></label>
    <div style="height:8px"></div>
    <label>Prefácio<br><select id="sel-pref" ${o&&o.lock?'disabled':''}>${r.pref.opts.map((x,i)=>`<option value="${i}" ${((ESC[k]&&ESC[k].pref!=null)?ESC[k].pref:r.pref.def)===i?'selected':''}>${x.l} (p. ${x.p})</option>`).join('')}</select></label>
-   ${r.pref.nota?`<p class="foot">${r.pref.nota}</p>`:''}
-   ${o&&o.lock?'<div class="aviso w">Esta Oração Eucarística tem prefácio próprio e obrigatório: não use o prefácio do dia. A fita do prefácio já aponta para ele.</div>':''}
-   ${o&&o.id==='II'?'<div class="aviso">A OE II pede, de preferência, o seu prefácio próprio (p. 514/536).</div>':''}
+   ${r.pref.nota?`<div class="row" style="font-size:.72rem;color:var(--mut)">sobre o prefácio ${inf(r.pref.nota)}</div>`:''}
+   ${o&&o.lock?'<div class="aviso w">Prefácio próprio da OE (obrigatório).</div>':''}
+   ${o&&o.id==='II'?'<div class="aviso">OE II: de preferência, prefácio próprio (p. 514).</div>':''}
    <div style="height:8px"></div>
    <label>Bênção final<br><select id="sel-ben">${r.ben.opts.map((x,i)=>`<option value="${i}" ${((ESC[k]&&ESC[k].ben!=null)?ESC[k].ben:r.ben.def)===i?'selected':''}>${x.l} (p. ${x.p})</option>`).join('')}${r.ben.opts.length<2?`<option disabled>—</option>`:''}</select></label>
   </section>`;
-  if(r.opcao)h+=`<section class="card"><h2>Opção do padre</h2><div class="fita"><div><div class="rib" style="background:#7a6a3a">+</div></div><div><h4>${r.opcao.nome}</h4><p>Memória facultativa. ${r.opcao.comum?'Comum: '+r.opcao.comum+'.':''}</p></div><div class="pg">${r.opcao.page}<small>ÍNDICE ✓</small></div></div></section>`;
+  if(r.opcao)h+=`<section class="card"><h2>Opção do padre ${inf(r.opcao.comum?'Comum: '+r.opcao.comum:'Memória facultativa: só se o padre optar por ela.')}</h2><div class="fita"><div><div class="rib" style="background:#7a6a3a">+</div></div><div><h4>${r.opcao.nome}</h4><p>Memória facultativa</p></div><div class="pg">${r.opcao.page}<small>ÍNDICE ✓</small></div></div></section>`;
   return h;
 }
 
@@ -368,21 +377,20 @@ function renderMissa(r,k){
   const rb=ribbons(r,k),g=id=>rb.find(x=>x.id===id),st=STEP[k]||{},o=oeChoice(k);
   const pg=x=>x&&x.page?`p. ${x.page}`:'calibrar';
   const S=[
-   ['Ritos iniciais','Sem livro (o padre costuma fazer de cor). Missal pronto no suporte. Reserva: Ordinário p. 430.',`fita ${g('ord').fita}`],
-   ['Oremos · Coleta','Abra no "Oremos" e apresente à esquerda do padre, na altura da leitura.',`fita ${g('form').fita} · ${pg(g('form'))}`],
-   ['Oração sobre as oferendas','Volte à mesma fita do formulário.',`fita ${g('form').fita} · ${pg(g('form'))}`],
-   ['Prefácio','Alguns segundos para passar da oferendas ao prefácio. Confira se é o do tema do dia.',`fita ${g('pref').fita} · ${pg(g('pref'))}`],
-   ['Oração Eucarística','Pela etiqueta, com o dedo entre as folhas. Acompanhe em silêncio e vire a folha sem interromper.',o?`${o.l} · p. ${o.p}`:'definir com o padre'],
-   ['Rito da comunhão','Etiqueta (2ª abaixo da OE III). Depois, pode retirar o missal.','etiqueta · p. 569'],
-   ['Oração depois da comunhão','Volte à fita do formulário.',`fita ${g('form').fita} · ${pg(g('form'))}`],
-   ['Bênção final','Se o padre pedir a solene.',`fita ${g('ben').fita} · ${pg(g('ben'))}`]];
-  return `<section class="card full"><h2>${r.titulo} · toque para riscar o que já passou</h2>`+S.map((s,i)=>`<div class="step ${st[i]?'done':''}" data-st="${i}"><div class="n">${i+1}</div><div><h4>${s[0]}</h4><p>${s[1]}</p></div><div class="pg" style="font-size:1rem">${s[2]}</div></div>`).join('')+`<button class="btn" id="zera">Reiniciar</button></section>
-  <section class="card full"><h2>Como apresentar o livro</h2><p>À esquerda de quem lê, na altura ideal de leitura do padre; postura reta e segura; fita fora da frente da oração; sem deixar as folhas passarem. Braço de mais força sustenta o peso; o outro apoia.</p></section>`;
+   ['Ritos iniciais','Sem livro · reserva: Ordinário p. 430',`fita ${g('ord').fita}`],
+   ['Oremos · Coleta','Abra no "Oremos"',`fita ${g('form').fita} · ${pg(g('form'))}`],
+   ['Oração sobre as oferendas','Mesma fita do formulário',`fita ${g('form').fita} · ${pg(g('form'))}`],
+   ['Prefácio','Confira se é o do dia',`fita ${g('pref').fita} · ${pg(g('pref'))}`],
+   ['Oração Eucarística','Pela etiqueta, dedo entre as folhas',o?`${o.l} · p. ${o.p}`:'definir com o padre'],
+   ['Rito da comunhão','Etiqueta','etiqueta · p. 569'],
+   ['Oração depois da comunhão','Mesma fita do formulário',`fita ${g('form').fita} · ${pg(g('form'))}`],
+   ['Bênção final','Se o padre pedir a solene',`fita ${g('ben').fita} · ${pg(g('ben'))}`]];
+  return `<section class="card full"><h2>${r.titulo} ${inf('Toque num momento para riscar o que já passou.')}</h2>`+S.map((s,i)=>`<div class="step ${st[i]?'done':''}" data-st="${i}"><div class="n">${i+1}</div><div><h4>${s[0]}</h4><p>${s[1]}</p></div><div class="pg" style="font-size:1rem">${s[2]}</div></div>`).join('')+`<div class="row"><button class="btn" id="zera">Reiniciar</button> ${inf('Como apresentar o livro: à esquerda de quem lê, na altura ideal de leitura do padre; postura reta e segura; fita fora da frente da oração; sem deixar as folhas passarem. O braço mais forte sustenta o peso e o outro apoia.')}</div></section>`;
 }
 
 /* ---------- render: semana ---------- */
 function renderSemana(dt){
-  let h='<section class="card full"><h2>Próximos 7 dias · toque para abrir</h2>';
+  let h='<section class="card full"><h2>Próximos 7 dias '+inf('Toque num dia para abrir.')+'</h2>';
   for(let i=0;i<7;i++){const x=addDays(dt,i),r=descDia(x),k=iso(x),f=pageOf(r.form),pc=prefChoice(r,k),bc=benChoice(r,k);
     h+=`<div class="dia" data-go="${k}"><i style="background:${COR[r.cor]}"></i><div><b>${cap(PT_DOW[dow(x)]).slice(0,3)} ${x.getUTCDate()}/${x.getUTCMonth()+1}</b> · ${r.titulo}<br><span>${r.kind} · ${r.cor}</span></div><span style="text-align:right">form. ${f.p||'?'}<br>pref. ${pc?pc.p:'?'} · bên. ${bc?bc.p:'?'}</span></div>`}
   return h+'</section>';
@@ -391,10 +399,10 @@ function renderSemana(dt){
 /* ---------- render: dados ---------- */
 function renderDados(){
   const ents=Object.entries(PAG);
-  return `<section class="card"><h2>Padrão dos sábados</h2><label class="ck" style="font-size:1rem;color:var(--ink)"><input type="checkbox" id="padvig" ${CFG.vig!==false?'checked':''}> Sábado = missa vespertina do domingo (após as 17h)</label><p class="foot">Ligado: o sábado mostra o formulário, o prefácio e a bênção do domingo seguinte. Em cada sábado você ainda pode mudar só aquele dia na aba Marcar.</p></section>
-  <section class="card"><h2>Páginas que você calibrou</h2>${ents.length?ents.map(([k,v])=>`<div class="row"><b>${k}</b> → p. ${v} <button class="btn" data-del="${k}">remover</button></div>`).join(''):'<p class="foot">Nenhuma ainda. Quando o app mostrar "calibrar", salve a página e ela fica gravada neste aparelho.</p>'}</section>
+  return `<section class="card"><h2>Padrão dos sábados ${inf('Ligado: o sábado mostra o formulário, o prefácio e a bênção do domingo seguinte. Em cada sábado você ainda pode mudar só aquele dia na aba Marcar.')}</h2><label class="ck" style="font-size:.85rem;color:var(--ink);margin:0"><input type="checkbox" id="padvig" ${CFG.vig!==false?'checked':''}> Sábado = missa do domingo (após as 17h)</label></section>
+  <section class="card"><h2>Páginas calibradas ${inf('Quando o app mostrar "calibrar", salve a página e ela fica gravada neste aparelho.')}</h2>${ents.length?ents.map(([k,v])=>`<div class="row"><b>${k}</b> → p. ${v} <button class="btn" data-del="${k}">remover</button></div>`).join(''):'<p class="foot">Nenhuma ainda.</p>'}</section>
   <section class="card"><h2>Copiar / restaurar dados</h2><textarea id="bk">${JSON.stringify({pag:PAG,esc:ESC})}</textarea><div class="row" style="margin-top:6px"><button class="btn" id="cp">Copiar</button><button class="btn pri" id="rs">Restaurar do texto</button></div></section>
-  <section class="card full"><h2>Fontes e limites desta versão</h2><p class="foot">Páginas marcadas ✓ vieram do índice, das fotos e dos folhetos conferidos com o seu Missal Romano, 3ª edição típica (Edições CNBB, 2023). Esta versão cobre bem o Advento e o Natal; nos demais tempos ela calcula a celebração, a cor, o Glória/Creio, os prefácios e as bênçãos, mas pede que você calibre a página do formulário do dia. O santoral cobre dezembro, janeiro e as principais solenidades e festas. Os textos das orações não são reproduzidos: o app só aponta as páginas do livro.</p></section>`;
+  <section class="card full"><h2>Sobre esta versão ${inf('Páginas marcadas ✓ vieram do índice, das fotos e dos folhetos conferidos com o seu Missal Romano, 3ª edição típica (Edições CNBB, 2023). Esta versão cobre bem o Advento e o Natal; nos demais tempos ela calcula a celebração, a cor, o Glória/Creio, os prefácios e as bênçãos, mas pede que você calibre a página do formulário do dia. O santoral cobre dezembro, janeiro e as principais solenidades e festas. Os textos das orações não são reproduzidos: o app só aponta as páginas do livro.')}</h2></section>`;
 }
 
 /* ---------- liturgia diária (busca online, guarda no aparelho) ---------- */
@@ -435,7 +443,7 @@ function checkDiv(r,j){
 async function drawLit(r){
   const el0=$('#diverg');if(el0)el0.innerHTML='';
   const box=$('#v-lit'),tok=++LITTOK,ld=r.litDate||r.data,k=iso(ld);
-  const head=`<section class="card full"><div class="row" style="justify-content:space-between"><div><h2>Liturgia diária · ${cap(PT_DOW[dow(ld)])}, ${ld.getUTCDate()} de ${PT_MON[ld.getUTCMonth()]}</h2>${r.vig?'<p class="foot" style="margin:0">Sábado à noite: leituras do domingo.</p>':''}</div><div class="row"><button class="btn" id="az-">A−</button><button class="btn" id="az+">A+</button></div></div></section>`;
+  const head=`<section class="card full"><div class="row" style="justify-content:space-between"><div><h2>${cap(PT_DOW[dow(ld)])}, ${ld.getUTCDate()} de ${PT_MON[ld.getUTCMonth()]} ${inf('Texto obtido online e guardado neste aparelho para uso sem internet. Confira sempre com o lecionário e a CNBB.')}</h2>${r.vig?'<div class="chips"><span class="chip">leituras do domingo</span></div>':''}</div><div class="row"><button class="btn" id="az-">A−</button><button class="btn" id="az+">A+</button></div></div></section>`;
   box.innerHTML=head+`<section class="card full"><p>Carregando as leituras…</p></section>`;
   const sz=d=>{LITSZ=Math.min(1.8,Math.max(.9,LITSZ+d));LS.set('mm_litsz',LITSZ);drawLit(r)};
   $('#az-').onclick=()=>sz(-.1);$('#az+').onclick=()=>sz(.1);
@@ -445,7 +453,7 @@ async function drawLit(r){
     checkDiv(r,j);
     box.innerHTML=head+`<section class="card full"><h3 style="margin:0">${esc(j.liturgia||'')}</h3><div class="chips" style="margin-top:6px"><span class="chip">Cor: ${esc(j.cor||'')}</span><span class="chip">Fonte: Canção Nova</span></div></section>`
       +'<div class="subtabs full" id="lsub"></div><div id="lpan" class="full"></div>'
-      +`<section class="card full"><p class="foot">Texto da liturgia obtido online e guardado neste aparelho para uso sem internet. Confira sempre com o lecionário e a CNBB.</p></section>`;
+;
     $('#az-').onclick=()=>sz(-.1);$('#az+').onclick=()=>sz(.1);
     const P=[['1ª Leitura',litBlock('1ª Leitura',L.primeiraLeitura)],['Salmo',litBlock('Salmo',L.salmo,true)],['2ª Leitura',litBlock('2ª Leitura',L.segundaLeitura)],['Evangelho',litBlock('Evangelho',L.evangelho)],
       ['Antífonas',(a.entrada||a.comunhao)?`<section class="card"><h2>Antífonas</h2>${a.entrada?`<h4 class="lt">Entrada</h4><div class="lbody" style="font-size:${LITSZ}rem">${paras(a.entrada)}</div>`:''}${a.comunhao?`<h4 class="lt">Comunhão</h4><div class="lbody" style="font-size:${LITSZ}rem">${paras(a.comunhao)}</div>`:''}</section>`:'']].filter(x=>x[1]);
@@ -470,7 +478,7 @@ let CFG=LS.get('mm_cfg',{vig:true,dias:{}});
 const isVig=(dt)=>dow(dt)===6&&((CFG.dias&&CFG.dias[iso(dt)]!=null)?CFG.dias[iso(dt)]:CFG.vig!==false);
 function descDia(dt){
   if(isVig(dt)){const r=describe(addDays(dt,1));r.data=dt;r.vig=true;r.litDate=addDays(dt,1);
-    r.avisos.unshift('Sábado à noite (após as 17h): missa vespertina do domingo, com o formulário, o Glória e o Creio do domingo. Para missa de dia de semana, desligue a opção abaixo.');return r}
+    return r}
   const r=describe(dt);r.vig=false;r.litDate=dt;return r}
 function draw(){
   const r=descDia(day),k=iso(day);
