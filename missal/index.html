@@ -2,11 +2,32 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Marcação do Missal · Acólitos</title>
 <meta name="claude:search" content="Ferramenta para acólitos marcarem as fitas do Missal Romano (3ª edição típica, Edições CNBB 2023). Escolha a data e veja a celebração, cor litúrgica, Glória e Creio, e as páginas de formulário, prefácio, oração eucarística e bênção, com a ordem de uso durante a missa. Visual sóbrio em tons de pergaminho, vinho e dourado.">
-<meta property="og:title" content="Marcação do Missal Romano · Acólitos">
-<meta property="og:description" content="Escolha a data e saiba onde marcar cada fita do Missal Romano.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Comunidade Católica Em Adoração">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://lupercerocha.github.io/EscalaLiturgia/missal/">
+<meta property="og:title" content="Marcação do Missal · Para acólitos">
+<meta property="og:description" content="Escolha a data e veja a cor litúrgica, o Glória e o Creio e as páginas de cada fita do Missal Romano. Inclui a liturgia diária.">
+<meta property="og:image" content="https://lupercerocha.github.io/EscalaLiturgia/missal/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Em Adoração · Marcação do Missal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marcação do Missal · Para acólitos">
+<meta name="twitter:description" content="Escolha a data e veja a cor litúrgica e as páginas de cada fita do Missal Romano.">
+<meta name="twitter:image" content="https://lupercerocha.github.io/EscalaLiturgia/missal/assets/og-image.png">
+<meta name="description" content="Marcação do Missal Romano para acólitos, com a liturgia diária.">
+<meta name="theme-color" content="#092451">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Missal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -18,7 +39,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Montserrat,s
 </head>
 <body>
 <style>
-header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);padding:8px 12px 10px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left))}
 .logo{height:32px;width:auto;display:block}
 .brand{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
 .brand h1{margin:0;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;font-weight:700}
@@ -35,7 +56,7 @@ header .tab.on{background:var(--gold);color:#fff;border-color:var(--gold)}
 .btn.pri{background:var(--wine);color:#fff;border-color:var(--wine)}
 .tab.on{background:var(--wine);color:#fff;border-color:var(--wine)}
 .tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-main{padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;width:100%}
+main{padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;width:100%}
 .full{grid-column:1/-1}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;min-width:0;box-shadow:0 1px 2px #0d2b5f0d}
 .card h2{margin:0 0 6px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
