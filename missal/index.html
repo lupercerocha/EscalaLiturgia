@@ -329,7 +329,7 @@ function renderMarcar(r,k){
   const o=oeChoice(k);
   let h=`<section class="card hero full" style="--lit:${COR[r.cor]||'#a8832f'}">
    <div class="sub">${cap(PT_DOW[dow(r.data)])}, ${r.data.getUTCDate()} de ${PT_MON[r.data.getUTCMonth()]} de ${r.data.getUTCFullYear()} · ${r.tempo}</div>
-   <h3>${r.titulo}</h3>
+   <h3>${r.titulo}</h3><div id="diverg"></div>
    <div class="chips"><span class="chip"><b></b>Cor: ${r.cor}</span><span class="chip">${r.kind}</span><span class="chip">Glória: ${r.gloria?'sim':'não'}</span><span class="chip">Creio: ${r.creio?'sim':'não'}</span><span class="chip">Ano ${r.ano}${dow(r.data)===0?'':' · Ciclo '+r.ciclo}</span></div>
   </section>`;
   if(dow(r.data)===6){h+=`<section class="card full"><h2>Missa de sábado</h2><label class="ck" style="font-size:1rem;color:var(--ink)"><input type="checkbox" id="vig" ${r.vig?'checked':''}> Missa vespertina (após as 17h): usar a missa do domingo</label><p class="foot">Vale só para este dia. O padrão para todos os sábados fica na aba Dados.</p></section>`}
@@ -405,7 +405,21 @@ function litBlock(tit,arr,salmo){
   if(!arr||!arr.length)return '';
   return arr.map(x=>`<section class="card lit"><h2>${tit}${x.referencia?' · '+esc(x.referencia):''}</h2>${x.titulo?`<h4 class="lt">${esc(x.titulo)}</h4>`:''}${salmo&&x.refrao?`<p class="refrao"><b>${esc(x.refrao)}</b></p>`:''}<div class="lbody" style="font-size:${LITSZ}rem">${paras(x.texto)}</div></section>`).join('');
 }
+const nc=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const corN=c=>{c=nc(c);return c.startsWith('rox')||c.startsWith('ros')?'roxo':c.startsWith('bran')?'branco':c.startsWith('verm')?'vermelho':c.startsWith('verd')?'verde':c};
+const STOP=['domingo','semana','festa','memoria','solenidade','senhor','santo','santa','sabado','segunda','terca','quarta','quinta','sexta','feira','virgem','bem','aventurada','padroeira'];
+const toks=t=>nc(t).split(/[^a-z0-9]+/).filter(x=>x.length>4&&!STOP.includes(x));
+function checkDiv(r,j){
+  const el=$('#diverg');if(!el)return;
+  const msgs=[];
+  const c1=corN(r.cor),c2=corN(j.cor);
+  if(c2&&c1!==c2)msgs.push(`Cor: o app indica <b>${esc(r.cor)}</b> e a Canção Nova indica <b>${esc(j.cor)}</b>.`);
+  const a=toks(r.titulo),b=toks(j.liturgia);
+  if(b.length&&a.length&&!a.some(x=>b.some(y=>y.slice(0,5)===x.slice(0,5))))msgs.push(`Nome do dia: o app diz <b>${esc(r.titulo)}</b> e a Canção Nova diz <b>${esc(j.liturgia)}</b>. Pode ser diferença de calendário ou de data: confira com o padre.`);
+  el.innerHTML=msgs.length?msgs.map(m=>`<div class="aviso w">⚠ ${m}</div>`).join(''):`<div class="aviso" style="border-color:var(--ok)">✓ Confere com a Canção Nova (cor e nome do dia).</div>`;
+}
 async function drawLit(r){
+  const el0=$('#diverg');if(el0)el0.innerHTML='';
   const box=$('#v-lit'),tok=++LITTOK,ld=r.litDate||r.data,k=iso(ld);
   const head=`<section class="card full"><div class="row" style="justify-content:space-between"><div><h2>Liturgia diária · ${cap(PT_DOW[dow(ld)])}, ${ld.getUTCDate()} de ${PT_MON[ld.getUTCMonth()]}</h2>${r.vig?'<p class="foot" style="margin:0">Sábado à noite: leituras do domingo.</p>':''}</div><div class="row"><button class="btn" id="az-">A−</button><button class="btn" id="az+">A+</button></div></div></section>`;
   box.innerHTML=head+`<section class="card full"><p>Carregando as leituras…</p></section>`;
@@ -414,6 +428,7 @@ async function drawLit(r){
   try{
     const j=await loadLit(ld);if(tok!==LITTOK)return;
     const L=j.leituras||{},a=j.antifonas||{};
+    checkDiv(r,j);
     box.innerHTML=head+`<section class="card full"><h3 style="margin:0">${esc(j.liturgia||'')}</h3><div class="chips" style="margin-top:6px"><span class="chip">Cor: ${esc(j.cor||'')}</span><span class="chip">Fonte: Canção Nova</span></div></section>`
       +litBlock('1ª Leitura',L.primeiraLeitura)+litBlock('Salmo',L.salmo,true)+litBlock('2ª Leitura',L.segundaLeitura)+litBlock('Evangelho',L.evangelho)
       +((a.entrada||a.comunhao)?`<section class="card full"><h2>Antífonas</h2>${a.entrada?`<h4 class="lt">Entrada</h4><div class="lbody">${paras(a.entrada)}</div>`:''}${a.comunhao?`<h4 class="lt">Comunhão</h4><div class="lbody">${paras(a.comunhao)}</div>`:''}</section>`:'')
