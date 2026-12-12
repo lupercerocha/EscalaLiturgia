@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcação do Missal · Acólitos</title>
+<meta name="claude:search" content="Ferramenta para acólitos marcarem as fitas do Missal Romano (3ª edição típica, Edições CNBB 2023). Escolha a data e veja a celebração, cor litúrgica, Glória e Creio, e as páginas de formulário, prefácio, oração eucarística e bênção, com a ordem de uso durante a missa. Visual sóbrio em tons de pergaminho, vinho e dourado.">
+<meta property="og:title" content="Marcação do Missal Romano · Acólitos">
+<meta property="og:description" content="Escolha a data e saiba onde marcar cada fita do Missal Romano.">
+<style>
+:root{--bg:#f3ede0;--card:#fffdf7;--ink:#211a14;--mut:#6c6154;--gold:#a8832f;--wine:#6b1f2a;--line:#e0d6c2;--lit:#a8832f;--ok:#2f6b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#17120f;--card:#221b16;--ink:#f1e9da;--mut:#b4a791;--gold:#d2ac55;--wine:#d98a95;--line:#3a2f27;--ok:#7fc58b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:2px solid var(--gold);padding:10px 12px}
+.brand{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.brand h1{margin:0;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;color:var(--wine)}
+.brand small{color:var(--mut);display:block;font-size:.75rem;letter-spacing:.08em}
+.dates{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.dates input,.dates button,select,input[type=number]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dates button,.tab,.btn{cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
+.btn.pri,.tab.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.tabs{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
+main{padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;width:100%}
+.full{grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.card h2{margin:0 0 8px;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.hero{border-left:10px solid var(--lit);display:grid;gap:6px}
+.hero h3{margin:0;font-size:1.5rem;line-height:1.2}
+.hero .sub{color:var(--mut)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;background:var(--bg)}
+.chip b{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--lit);margin-right:6px;border:1px solid #0003}
+.aviso{border-left:4px solid var(--gold);background:var(--bg);padding:8px 10px;border-radius:6px;margin:6px 0;font-size:.92rem}
+.aviso.w{border-color:var(--wine)}
+.fita{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.fita:first-of-type{border-top:0}
+.rib{width:36px;height:56px;background:#9b1b2a;color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:700;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);margin:0 auto}
+.rib.et{background:#5a4a2a}
+.fita h4{margin:0;font-size:1.02rem}
+.fita p{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.pg{font-size:1.9rem;font-weight:700;color:var(--wine);text-align:right;line-height:1}
+.pg small{display:block;font-size:.65rem;letter-spacing:.1em;color:var(--mut);font-weight:400}
+.badge{font-size:.68rem;padding:1px 7px;border-radius:999px;border:1px solid var(--ok);color:var(--ok);margin-left:4px;white-space:nowrap}
+.badge.q{border-color:var(--wine);color:var(--wine)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cal{display:flex;gap:6px;align-items:center;margin-top:4px}
+.cal input{width:90px}
+label.ck{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mut);margin-top:4px}
+.step{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;align-items:center}
+.step.done{opacity:.45;text-decoration:line-through}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h4{margin:0}.step p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.dia{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px dashed var(--line);cursor:pointer}
+.dia i{width:12px;height:12px;border-radius:50%;display:block}
+.dia span{font-size:.8rem;color:var(--mut)}
+.hide{display:none!important}
+textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.foot{font-size:.8rem;color:var(--mut)}
+</style>
+
+<header>
+  <div class="brand">
+    <div><h1>Marcação do Missal</h1><small>MISSAL ROMANO · 3ª EDIÇÃO TÍPICA · EDIÇÕES CNBB 2023</small></div>
+  </div>
+  <div class="dates">
+    <button id="prev" title="Dia anterior">‹</button>
+    <input type="date" id="dt">
+    <button id="next" title="Próximo dia">›</button>
+    <button id="hoje">Hoje</button><button id="amanha">Amanhã</button>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-t="marcar">Marcar</button>
+    <button class="tab" data-t="missa">Durante a missa</button>
+    <button class="tab" data-t="semana">Semana</button>
+    <button class="tab" data-t="dados">Dados</button>
+  </div>
+</header>
+
+<main id="v-marcar"></main>
+<main id="v-missa" class="hide"></main>
+<main id="v-semana" class="hide"></main>
+<main id="v-dados" class="hide"></main>
+
+<script>
+/* ---------- utilidades ---------- */
+const PT_DOW=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const PT_MON=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const D=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
+const addDays=(dt,n)=>new Date(dt.getTime()+n*864e5);
+const iso=dt=>dt.toISOString().slice(0,10);
+const dow=dt=>dt.getUTCDay();
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const diffDays=(a,b)=>Math.round((a-b)/864e5);
+const $=s=>document.querySelector(s);
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let PAG=LS.get('mm_pag',{}), ESC=LS.get('mm_esc',{}), DONE=LS.get('mm_done',{}), STEP=LS.get('mm_step',{});
+
+/* ---------- calendário litúrgico ---------- */
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return D(y,mo,da)}
+function advent1(y){const n=D(y,12,25),w=dow(n);return addDays(n,-(w===0?28:21+w))}
+function epiphany(y){const j=D(y,1,2);return addDays(j,(7-dow(j))%7)}      // Brasil: domingo entre 2 e 8 de jan
+function baptism(y){const e=epiphany(y);return e.getUTCDate()<=6?addDays(e,7):addDays(e,1)}
+function holyFamily(y){const n=D(y,12,25);return dow(n)===0?D(y,12,30):addDays(n,7-dow(n))}
+function tcWeek(dt,y){
+  const E=easter(y);
+  if(dt<E){const b=baptism(y),s2=dow(b)===0?addDays(b,7):addDays(b,6);return dt<s2?1:2+Math.floor(diffDays(dt,s2)/7)}
+  const S=addDays(dt,-dow(dt));return 34-Math.round(diffDays(addDays(advent1(y),-7),S)/7)
+}
+
+/* ---------- dados do missal (páginas) ---------- */
+const KNOWN={'adv-s1-dom':[96,'folheto'],'adv-s3-dom':[110,'foto'],'adv-s4-dom':[116,'folheto'],
+ 'nat-25':[126,'índice'],'nat-sagfam':[134,'índice'],'nat-maedeus':[138,'índice'],'nat-epifania':[141,'índice'],'nat-batismo':[158,'índice'],
+ 'pasc-ressurreicao':[274,'índice'],'pasc-ascensao':[355,'índice'],'tc-trindade':[417,'índice'],'tc-corpus':[420,'índice'],'tc-coracao':[422,'índice'],'tc-rei':[425,'índice']};
+const P=(l,p)=>({l,p});
+const PREF={
+ adv:[P('Advento I — As duas vindas de Cristo',451),P('Advento IA — Cristo, Senhor e Juiz da História',452),P('Advento II — A dupla espera de Cristo',453),P('Advento IIA — Maria, a nova Eva',454)],
+ nat:[P('Natal I — Cristo luz',455),P('Natal II — A restauração universal na Encarnação',456),P('Natal III — Intercâmbio no mistério da Encarnação do Verbo',457)],
+ epi:[P('Epifania — Cristo, luz dos povos',458)],
+ bat:[P('Batismo do Senhor',159)],
+ quar:[P('Quaresma I — O sentido espiritual',459),P('Quaresma II — A penitência espiritual',460),P('Quaresma III — Os frutos da abstinência',461),P('Quaresma IV — Os frutos do jejum',462),P('Quaresma V — O êxodo no deserto',463)],
+ quarA:[P('VI — A tentação do Senhor (1º dom.)',170),P('VII — A transfiguração (2º dom.)',178),P('VIII — A Samaritana (3º dom.)',187),P('IX — O cego de nascença (4º dom.)',196),P('X — Lázaro (5º dom.)',204)],
+ pasc:[P('Páscoa I — O mistério pascal',466),P('Páscoa II — A vida nova em Cristo',467),P('Páscoa III — O Cristo vivo, que sempre intercede',468),P('Páscoa IV — A restauração do universo',469),P('Páscoa V — O Cristo sacerdote e vítima',470)],
+ asc:[P('Ascensão I',471),P('Ascensão II',472),P('Ascensão III — Na espera da vinda do Espírito',473)],
+ pent:[P('Pentecostes — O mistério de Pentecostes',379)],
+ tcdom:[P('Domingos do T. Comum I — O mistério pascal e o povo de Deus',474),P('II — O mistério da salvação',475),P('III — A salvação da humanidade por Jesus Cristo feito homem',476),P('IV — A história da salvação',477),P('V — A criação',478),P('VI — O penhor da Páscoa eterna',479),P('VII — A salvação pela obediência de Cristo',480),P('VIII — A Igreja reunida na unidade da Trindade',481),P('IX — O dia do Senhor',482),P('X — A ação do Espírito Santo na Igreja',483)],
+ comuns:[P('Comum I — A restauração universal em Cristo',509),P('Comum II — A salvação por Cristo',510),P('Comum III — Louvor a Deus pela criação',511),P('Comum IV — O louvor, dom de Deus',512),P('Comum V — Proclamação do mistério de Cristo',513)],
+ santos:[P('Santos I — A glória dos Santos',500),P('Santos II — O exemplo e a intercessão',501),P('Mártires I',502),P('Mártires II',503),P('Pastores I',504),P('Pastores II',505),P('Doutores I',506),P('Doutores II',507),P('Virgens e Religiosos',508)],
+ defuntos:[P('Defuntos I',518),P('Defuntos II',519),P('Defuntos III',520),P('Defuntos IV',521),P('Defuntos V',522)]
+};
+const BEN={adv:P('Advento',578),nat:P('Natal do Senhor',579),ano:P('Início do ano',579),epi:P('Epifania do Senhor',580),pai:P('Paixão do Senhor',580),pasc:P('Tempo Pascal',581),asc:P('Ascensão do Senhor',581),esp:P('Espírito Santo',582),
+ tc1:P('Tempo Comum I (Bênção de Aarão)',583),tc2:P('Tempo Comum II',583),tc3:P('Tempo Comum III',583),tc4:P('Tempo Comum IV',584),tc5:P('Tempo Comum V',584),tc6:P('Tempo Comum VI',585),
+ maria:P('Bem-aventurada Virgem Maria',585),pp:P('Santos Pedro e Paulo',586),apo:P('Santos Apóstolos',586),santo:P('Na festa de um Santo',587),todos:P('Todos os Santos',587),dedic:P('Dedicação de Igreja',588),def:P('Celebração pelos Fiéis Defuntos',588)};
+const TCBEN=[BEN.tc1,BEN.tc2,BEN.tc3,BEN.tc4,BEN.tc5,BEN.tc6];
+const OE=[
+ {id:'I',l:'Oração Eucarística I (Cânon Romano)',p:523},{id:'II',l:'Oração Eucarística II',p:536,pref:P('Prefácio próprio (Comum VI) — de preferência',514)},
+ {id:'III',l:'Oração Eucarística III',p:545},{id:'IV',l:'Oração Eucarística IV',p:554,pref:P('Prefácio próprio da OE IV (obrigatório)',554),lock:1},
+ {id:'V',l:'Oração Eucarística V',p:564,pref:P('Prefácio próprio da OE V',564),lock:1},
+ {id:'R1',l:'Reconciliação I',p:602,pref:P('Prefácio próprio da Reconciliação I',602),lock:1},{id:'R2',l:'Reconciliação II',p:608,pref:P('Prefácio próprio da Reconciliação II',608),lock:1},
+ {id:'C1',l:'Circunstâncias I — A Igreja a caminho da unidade',p:614,pref:P('Prefácio próprio',614),lock:1},{id:'C2',l:'Circunstâncias II — Deus conduz sua Igreja',p:620,pref:P('Prefácio próprio',620),lock:1},
+ {id:'C3',l:'Circunstâncias III — Jesus, caminho para o Pai',p:626,pref:P('Prefácio próprio',626),lock:1},{id:'C4',l:'Circunstâncias IV — Jesus que passa fazendo o bem',p:632,pref:P('Prefácio próprio',632),lock:1},
+ {id:'K1',l:'Missas com crianças I',p:639,pref:P('Prefácio próprio',639),lock:1},{id:'K2',l:'Missas com crianças II',p:645,pref:P('Prefácio próprio',645),lock:1},{id:'K3',l:'Missas com crianças III',p:651,pref:P('Prefácio próprio',651),lock:1}];
+
+/* santoral: [nome, grau(S/F/M/m), página, cor, comum, extra] — páginas do índice do seu missal */
+const SANT={
+'12-06':['São Nicolau, bispo','m',868,'branco','Comum dos pastores (p. 921)'],
+'12-07':['Santo Ambrósio, bispo e doutor da Igreja','M',869,'branco','Comum dos doutores (p. 936) ou pastores (p. 921)'],
+'12-08':['Imaculada Conceição da Bem-aventurada Virgem Maria','S',871,'branco',null,{pref:[P('Prefácio próprio da Imaculada (Maria VII)',873)],ben:[BEN.maria]}],
+'12-09':['São João Diego Cuauhtlatoatzin','m',874,'branco','Comum dos santos (p. 943)'],
+'12-10':['Nossa Senhora de Loreto','m',874,'branco','Comum da Bem-aventurada Virgem Maria (p. 892)'],
+'12-11':['São Dâmaso I, papa','m',875,'branco','Comum dos pastores (p. 921)'],
+'12-12':['Nossa Senhora de Guadalupe, Padroeira da América','m',875,'branco','Comum da Bem-aventurada Virgem Maria (p. 892)'],
+'12-13':['Santa Luzia, virgem e mártir','M',877,'vermelho','Comum dos mártires, "para uma virgem mártir" (indicado no formulário)',{soColeta:1}],
+'12-14':['São João da Cruz, presbítero e doutor da Igreja','M',877,'branco','Comum dos doutores (p. 936)'],
+'12-21':['São Pedro Canísio, presbítero e doutor da Igreja','m',878,'branco','Comum dos doutores (p. 936)'],
+'12-23':['São João Câncio, presbítero','m',879,'branco','Comum dos pastores (p. 921)'],
+'12-26':['Santo Estêvão, protomártir','F',879,'vermelho',null,{pref:PREF.nat,ben:[BEN.nat,BEN.santo]}],
+'12-27':['São João, apóstolo e evangelista','F',881,'branco',null,{pref:PREF.nat,ben:[BEN.nat,BEN.apo]}],
+'12-28':['Santos Inocentes, mártires','F',882,'vermelho',null,{pref:PREF.nat,ben:[BEN.nat,BEN.santo]}],
+'12-29':['São Tomás Becket, bispo e mártir','m',883,'vermelho','Comum dos mártires (p. 904) ou pastores'],
+'12-31':['São Silvestre I, papa','m',884,'branco','Comum dos pastores (p. 921)'],
+'01-02':['Santos Basílio Magno e Gregório Nazianzeno, bispos e doutores','M',659,'branco','Comum dos doutores (p. 936)'],
+'01-03':['Santíssimo Nome de Jesus','m',660,'branco'],
+'01-07':['São Raimundo de Penhaforte, presbítero','m',661,'branco','Comum dos pastores (p. 921)'],
+'01-13':['Santo Hilário, bispo e doutor da Igreja','m',661,'branco','Comum dos doutores (p. 936)'],
+'01-17':['Santo Antão, abade','M',662,'branco','Comum dos santos (p. 943)'],
+'01-20':['São Fabiano, papa e mártir / São Sebastião, mártir','m',663,'vermelho','Comum dos mártires (p. 904)'],
+'01-21':['Santa Inês, virgem e mártir','M',664,'vermelho','Comum dos mártires — virgem mártir'],
+'01-22':['São Vicente, diácono e mártir','m',664,'vermelho','Comum dos mártires (p. 904)'],
+'01-24':['São Francisco de Sales, bispo e doutor da Igreja','M',665,'branco','Comum dos doutores (p. 936)'],
+'01-25':['Conversão de São Paulo, apóstolo','F',666,'branco',null,{pref:[P('Apóstolos I',498),P('Apóstolos II',499)],ben:[BEN.apo,BEN.santo]}],
+'01-26':['Santos Timóteo e Tito, bispos','M',667,'branco','Comum dos pastores (p. 921)'],
+'01-27':['Santa Ângela Mérici, virgem','m',668,'branco','Comum das virgens (p. 938)'],
+'01-28':['Santo Tomás de Aquino, presbítero e doutor da Igreja','M',668,'branco','Comum dos doutores (p. 936)'],
+'01-31':['São João Bosco, presbítero','M',669,'branco','Comum dos pastores (p. 921)'],
+'02-02':['Apresentação do Senhor','F',670,'branco',null,{L:1,pref:[P('Apresentação do Senhor',674)],ben:[BEN.tc1]}],
+'03-19':['São José, Esposo da Bem-aventurada Virgem Maria','S',688,'branco',null,{pref:[P('São José — a missão de São José',690)],ben:[BEN.santo]}],
+'03-25':['Anunciação do Senhor','S',692,'branco',null,{pref:[P('Anunciação — o mistério da Encarnação',694)],ben:[BEN.maria]}],
+'06-24':['Natividade de São João Batista','S',733,'branco',null,{pref:[P('São João Batista — a missão do Precursor',735)],ben:[BEN.santo]}],
+'08-06':['Transfiguração do Senhor','F',767,'branco',null,{L:1,pref:[P('Transfiguração',768)],ben:[BEN.tc1]}],
+'08-15':['Assunção da Bem-aventurada Virgem Maria','S',778,'branco',null,{pref:[P('Assunção de Maria',781)],ben:[BEN.maria]}],
+'09-14':['Exaltação da Santa Cruz','F',800,'vermelho',null,{L:1,pref:[P('Exaltação da Santa Cruz',801)],ben:[BEN.tc1]}],
+'10-12':['Nossa Senhora da Conceição Aparecida, Padroeira do Brasil','S',826,'branco',null,{pref:[P('Maria VII (12 de outubro)',828)],ben:[BEN.maria]}],
+'11-01':['Todos os Santos','S',841,'branco',null,{pref:[P('Santos III — A glória de Jerusalém',843)],ben:[BEN.todos]}],
+'11-02':['Todos os Fiéis Defuntos','S',845,'roxo',null,{pref:PREF.defuntos,ben:[BEN.def],defuntos:1}]
+};
+
+/* ---------- motor ---------- */
+function F(key,label,page,src){const k=KNOWN[key];return {key,label,page:page??(k?k[0]:null),src:page?(src||'índice'):(k?k[1]:null)}}
+function base(o){return Object.assign({kind:'Dia de semana',cor:'verde',gloria:false,creio:false,form:null,comum:null,pref:{opts:[],def:0,nota:''},ben:{opts:[],def:0},avisos:[],opcao:null,hint:''},o)}
+function describe(dt){
+  const y=dt.getUTCFullYear(),md=iso(dt).slice(5),d=dow(dt),a1=advent1(y),E=easter(y),ash=addDays(E,-46),palm=addDays(E,-7),thu=addDays(E,-3),pent=addDays(E,49),bap=baptism(y),epi=epiphany(y);
+  const litY=dt>=a1?y+1:y, ano=['C','A','B'][litY%3], ciclo=(y%2?'I':'II');
+  let T;
+  if(dt>=a1&&dt<D(y,12,25))T='adv';else if(dt>=D(y,12,25)||dt<=bap)T='nat';else if(dt<ash)T='tc';else if(dt<palm)T='qua';else if(dt<thu)T='ss';else if(dt<E)T='tri';else if(dt<=pent)T='pasc';else T='tc';
+  const dd=dt.getUTCDate(),mo=dt.getUTCMonth()+1; let r;
+  const ben=(...a)=>({opts:a,def:0});
+  if(T==='adv'){
+    const w=Math.floor(diffDays(dt,a1)/7)+1, dez=dd;
+    if(d===0)r=base({tempo:'Advento',kind:'Domingo',titulo:`${w}º Domingo do Advento`,cor:w===3?'rosa':'roxo',creio:true,form:F(`adv-s${w}-dom`,'Formulário do dia (coleta, oferendas, depois da comunhão)')});
+    else if(dez>=17)r=base({tempo:'Advento',titulo:`${dez} de dezembro · ${PT_DOW[d]} (Advento)`,cor:'roxo',form:F(`adv-dez${dez}`,'Formulário do dia')});
+    else r=base({tempo:'Advento',titulo:`${cap(PT_DOW[d])} da ${w}ª semana do Advento`,cor:'roxo',form:F(`adv-w${w}-${d}`,'Formulário do dia')});
+    r.hint='Próprio do Tempo — Advento (começa na p. 95)';
+    r.pref={opts:PREF.adv,def:dez>=17&&d!==0?2:0,nota:'Advento I vale até 16/12; a partir do dia 17 use o Advento II. IA e IIA são alternativas.'};
+    r.ben=ben(BEN.adv);
+    if(w===3&&d===0)r.avisos.push('Domingo Gaudete (da alegria): paramentos róseos ou roxos.');
+    if(dez===24&&d!==0)r.avisos.push('Missa da manhã do dia 24 ainda é do Advento. A Vigília, à noite, já é Natal (p. 126).');
+  } else if(T==='nat'){
+    const hf=holyFamily(dt.getUTCMonth()===0?y-1:y);
+    if(md==='12-25')r=base({tempo:'Natal',kind:'Solenidade',titulo:'Natal do Senhor',cor:'branco',gloria:true,creio:true,form:F('nat-25','Formulário (Vigília, Noite, Aurora e Dia começam na p. 126)'),pref:{opts:PREF.nat,def:0},ben:ben(BEN.nat)}),r.avisos.push('A Oração Eucarística I tem "comunicantes" próprios de Natal. Marque a missa certa (Vigília, Noite, Aurora ou Dia).');
+    else if(iso(dt)===iso(hf))r=base({tempo:'Natal',kind:'Festa do Senhor (domingo)',titulo:'Sagrada Família de Jesus, Maria e José',cor:'branco',gloria:true,creio:true,form:F('nat-sagfam','Formulário do dia'),pref:{opts:PREF.nat,def:0},ben:ben(BEN.nat)});
+    else if(md==='01-01')r=base({tempo:'Natal',kind:'Solenidade',titulo:'Santa Maria, Mãe de Deus',cor:'branco',gloria:true,creio:true,form:F('nat-maedeus','Formulário do dia'),pref:{opts:[P('Maria I — A Maternidade da Virgem Maria',493),...PREF.nat],def:0,nota:'Pode também usar o prefácio de Natal.'},ben:ben(BEN.ano,BEN.maria)}),r.avisos.push('Dia Mundial da Paz. Bênção: "Início do ano" ou da Bem-aventurada Virgem Maria.');
+    else if(iso(dt)===iso(epi))r=base({tempo:'Natal',kind:'Solenidade',titulo:'Epifania do Senhor',cor:'branco',gloria:true,creio:true,form:F('nat-epifania','Formulário do dia'),pref:{opts:PREF.epi,def:0},ben:ben(BEN.epi)}),r.avisos.push('No Brasil a Epifania é celebrada no domingo entre 2 e 8 de janeiro.');
+    else if(iso(dt)===iso(bap))r=base({tempo:'Natal',kind:dow(dt)===0?'Festa do Senhor (domingo)':'Festa do Senhor',titulo:'Batismo do Senhor',cor:'branco',gloria:true,creio:d===0,form:F('nat-batismo','Formulário do dia'),pref:{opts:PREF.bat,def:0},ben:ben(BEN.epi,BEN.tc1)}),r.avisos.push('Encerra o Tempo do Natal. No dia seguinte começa o Tempo Comum.');
+    else if(dt>epi){r=base({tempo:'Natal',titulo:`${cap(PT_DOW[d])} depois da Epifania`,cor:'branco',form:F(`nat-epi-${md}`,'Formulário do dia'),pref:{opts:[...PREF.epi,...PREF.nat],def:0},ben:ben(BEN.epi)});}
+    else if(mo===1){r=base({tempo:'Natal',titulo:`${dd} de janeiro · antes da Epifania`,cor:'branco',form:F(`nat-jan${dd}`,'Formulário do dia'),pref:{opts:PREF.nat,def:0},ben:ben(BEN.nat)});}
+    else {r=base({tempo:'Natal',titulo:`${dd} de dezembro · dia da oitava do Natal`,cor:'branco',form:F(`nat-dez${dd}`,'Formulário do dia'),pref:{opts:PREF.nat,def:0},ben:ben(BEN.nat)}); r.avisos.push('Glória nos dias da oitava: conferir a rubrica do formulário.');}
+    r.hint='Próprio do Tempo — Natal (começa na p. 125)';
+    if(d===0&&r.kind==='Dia de semana')r.kind='Domingo';
+  } else if(T==='qua'){
+    const first=addDays(ash,4);
+    if(d===0){const w=1+Math.floor(diffDays(dt,first)/7);r=base({tempo:'Quaresma',kind:'Domingo',titulo:`${w}º Domingo da Quaresma`,cor:'roxo',creio:true,form:F(`qua-s${w}-dom`,'Formulário do dia'),pref:{opts:[...PREF.quar,...PREF.quarA],def:0,nota:'No Ano A, os 5 domingos têm prefácio próprio (VI a X), indicados no formulário.'}});if(ano==='A')r.pref.def=5+w-1}
+    else if(dt<first)r=base({tempo:'Quaresma',titulo:iso(dt)===iso(ash)?'Quarta-feira de Cinzas':`${cap(PT_DOW[d])} depois das Cinzas`,cor:'roxo',form:F(`qua-cin-${d}`,'Formulário do dia'),pref:{opts:PREF.quar,def:0}});
+    else{const w=1+Math.floor(diffDays(dt,first)/7);r=base({tempo:'Quaresma',titulo:`${cap(PT_DOW[d])} da ${w}ª semana da Quaresma`,cor:'roxo',form:F(`qua-w${w}-${d}`,'Formulário do dia'),pref:{opts:PREF.quar,def:0}})}
+    r.ben={opts:[P('Oração sobre o povo (no formulário do dia)',589)],def:0};
+    r.avisos.push('Sem Glória e sem Aleluia. Na Quaresma use a "oração sobre o povo" do formulário no lugar da bênção solene (lista nas p. 589–593).');
+    r.hint='Próprio do Tempo — Quaresma (começa na p. 161)';
+  } else if(T==='ss'){
+    r=base({tempo:'Semana Santa',kind:d===0?'Domingo':'Dia de semana',titulo:d===0?'Domingo de Ramos e da Paixão do Senhor':`${cap(PT_DOW[d])} Santa`,cor:d===0?'vermelho':'roxo',gloria:false,creio:d===0,form:F(`ss-${d}`,'Formulário do dia'),pref:{opts:PREF.quar.slice(0,0).concat([P('Paixão III — A Paixão do Senhor (Ramos)',225),P('Paixão I — O poder da Cruz',464),P('Paixão II — A vitória da Paixão',465)]),def:d===0?0:1},ben:ben(BEN.pai)});
+    r.hint='Semana Santa (começa na p. 216)';
+    r.avisos.push('Memorial importante: a Renovação das promessas batismais fica na p. 308.');
+  } else if(T==='tri'){
+    const n={4:'Quinta-feira Santa — Ceia do Senhor',5:'Sexta-feira da Paixão do Senhor',6:'Vigília Pascal'}[d];
+    r=base({tempo:'Tríduo Pascal',kind:'Tríduo',titulo:n,cor:d===5?'vermelho':'branco',gloria:d!==5,creio:d===6,form:F(`tri-${d}`,'Formulário do dia'),pref:{opts:[P('Eucaristia I — Sacrifício e sacramento de Cristo',486),...PREF.pasc],def:0,nota:'Na Sexta-feira Santa não há missa.'},ben:ben(BEN.pasc)});
+    r.hint='Sagrado Tríduo Pascal (começa na p. 244)';
+    r.avisos.push('Celebrações com ritos próprios longos: combine tudo com o cerimoniário e marque cada rito.');
+  } else if(T==='pasc'){
+    const n=diffDays(dt,E);
+    if(n===0)r=base({tempo:'Páscoa',kind:'Solenidade',titulo:'Domingo da Ressurreição do Senhor',cor:'branco',gloria:true,creio:true,form:F('pasc-ressurreicao','Formulário do dia'),pref:{opts:PREF.pasc,def:0},ben:ben(BEN.pasc)}),r.avisos.push('Renovação das promessas batismais: p. 308 (no lugar do Creio).');
+    else if(n===42)r=base({tempo:'Páscoa',kind:'Solenidade',titulo:'Ascensão do Senhor',cor:'branco',gloria:true,creio:true,form:F('pasc-ascensao','Formulário do dia'),pref:{opts:PREF.asc,def:0},ben:ben(BEN.asc)}),r.avisos.push('No Brasil a Ascensão é celebrada no 7º domingo da Páscoa.');
+    else if(n===49)r=base({tempo:'Páscoa',kind:'Solenidade',titulo:'Pentecostes',cor:'vermelho',gloria:true,creio:true,form:F('pasc-pent','Formulário do dia (Vigília e Dia)'),pref:{opts:PREF.pent,def:0},ben:ben(BEN.esp)}),r.avisos.push('Tem sequência própria antes do Aleluia.');
+    else if(d===0)r=base({tempo:'Páscoa',kind:'Domingo',titulo:`${1+n/7}º Domingo da Páscoa`,cor:'branco',gloria:true,creio:true,form:F(`pasc-s${1+n/7}`,'Formulário do dia'),pref:{opts:PREF.pasc,def:0},ben:ben(BEN.pasc)});
+    else if(n<7)r=base({tempo:'Páscoa',kind:'Solenidade (oitava)',titulo:`${cap(PT_DOW[d])} da oitava da Páscoa`,cor:'branco',gloria:true,creio:true,form:F(`pasc-oit-${d}`,'Formulário do dia'),pref:{opts:PREF.pasc,def:0},ben:ben(BEN.pasc)});
+    else r=base({tempo:'Páscoa',titulo:`${cap(PT_DOW[d])} da ${Math.floor(n/7)+1}ª semana da Páscoa`,cor:'branco',form:F(`pasc-w${Math.floor(n/7)+1}-${d}`,'Formulário do dia'),pref:{opts:n>42?PREF.asc.concat(PREF.pasc):PREF.pasc,def:0},ben:ben(BEN.pasc)});
+    r.hint='Próprio do Tempo Pascal (começa na p. 273)';
+  } else { /* tempo comum */
+    const w=tcWeek(dt,y), mov=[[7,'tc-trindade','Santíssima Trindade',PREF.tcdom.slice(0,0).concat([P('Santíssima Trindade — O mistério da Trindade',418)]),0],[11,'tc-corpus','Santíssimo Corpo e Sangue de Cristo (Corpus Christi)',[P('Eucaristia I — Sacrifício e sacramento de Cristo',486),P('Eucaristia II — Os frutos da Eucaristia',487)],0],[19,'tc-coracao','Sagrado Coração de Jesus',[P('Sagrado Coração — O imenso amor de Cristo',423)],0]];
+    const m=mov.find(x=>diffDays(dt,pent)===x[0]);
+    const rei=addDays(a1,-7);
+    if(m)r=base({tempo:'Tempo Comum',kind:'Solenidade',titulo:m[2],cor:'branco',gloria:true,creio:true,form:F(m[1],'Formulário do dia'),pref:{opts:m[3],def:0},ben:ben(...TCBEN)}),r.avisos.push(m[0]===11?'No Brasil o Corpus Christi costuma ser na quinta-feira, mas muitas dioceses transferem para o domingo.':'Confira a data com a paróquia.');
+    else if(iso(dt)===iso(rei))r=base({tempo:'Tempo Comum',kind:'Solenidade (domingo)',titulo:'Nosso Senhor Jesus Cristo, Rei do Universo',cor:'branco',gloria:true,creio:true,form:F('tc-rei','Formulário do dia'),pref:{opts:[P('Cristo, Rei do Universo',426)],def:0},ben:ben(...TCBEN)});
+    else if(d===0)r=base({tempo:'Tempo Comum',kind:'Domingo',titulo:`${w}º Domingo do Tempo Comum`,cor:'verde',gloria:true,creio:true,form:F(`tc-dom-${w}`,'Formulário do domingo'),pref:{opts:PREF.tcdom,def:0,nota:'Prefácio dos Domingos do T. Comum: I a X.'},ben:ben(...TCBEN)});
+    else r=base({tempo:'Tempo Comum',titulo:`${cap(PT_DOW[d])} da ${w}ª semana do Tempo Comum`,cor:'verde',form:F(`tc-dom-${w}`,`Formulário do ${w}º domingo (os dias de semana repetem o do domingo)`),pref:{opts:[...PREF.comuns,...PREF.tcdom],def:0,nota:'Nos dias de semana: Prefácios Comuns ou dos Domingos do T. Comum.'},ben:ben(...TCBEN)});
+    r.hint='Tempo Comum (começa na p. 381)';
+    if(d!==0)r.avisos.push('Ciclo de leituras dos dias de semana: Ano '+ciclo+'.');
+  }
+  r.ano=ano;r.ciclo=ciclo;r.data=dt;r.T=T;
+  return overlay(r,dt,T,d,md,mo,dd);
+}
+function overlay(r,dt,T,d,md,mo,dd){
+  const S=SANT[md]; if(!S)return r;
+  let [nome,g,page,cor,comum,ex]=S; ex=ex||{};
+  const sun=d===0, forte=(T==='adv'||T==='qua'||T==='pasc')&&sun;
+  if(T==='ss'||T==='tri'||(T==='pasc'&&diffDays(dt,easter(dt.getUTCFullYear()))<8)){r.avisos.push(`${nome}: cai na Semana Santa/oitava da Páscoa e é transferida ou omitida.`);return r}
+  if(forte){r.avisos.push(`${nome} não é celebrada hoje: o domingo tem precedência${g==='S'?' (a solenidade passa para a segunda-feira)':''}.`);return r}
+  if(r.titulo.startsWith('Sagrada Família')||r.titulo.startsWith('Batismo')||r.titulo.startsWith('Epifania')||r.titulo.startsWith('Santa Maria, Mãe')||r.titulo.startsWith('Natal')){r.avisos.push(`${nome} não é celebrada hoje (celebração do Senhor tem precedência).`);return r}
+  if(sun&&g!=='S'&&!(g==='F'&&ex.L)){r.avisos.push(`${nome} não substitui o domingo do Tempo Comum.`);return r}
+  if(T==='adv'&&dd>=17&&g==='M')g='m';
+  if(T==='qua'&&g==='M')g='m';
+  const F2=()=>({key:'san-'+md,label:'Próprio dos Santos — formulário do dia',page,src:'índice'});
+  const comumObj=comum?{label:comum,soColeta:!!ex.soColeta}:null;
+  if(g==='m'){r.opcao={nome,page,cor,comum};r.avisos.push(`Memória facultativa: ${nome} (p. ${page}). Se o padre optar por ela, use o formulário do santo.`);return r}
+  r.kind=({S:'Solenidade',F:'Festa',M:'Memória obrigatória'})[g];
+  r.titulo=nome; r.cor=cor; r.form=F2(); r.comum=comumObj;
+  r.gloria=(g==='S'||g==='F'); r.creio=(g==='S'||(sun&&g==='F'));
+  if(ex.pref){r.pref={opts:ex.pref,def:0,nota:''}} else if(g==='M'){
+    const forteT=(T==='adv'||T==='qua'||(T==='nat'&&mo===12));
+    if(forteT)r.avisos.push('Memória em tempo forte: usa-se o prefácio do próprio tempo (já indicado).');
+    else{const mart=cor==='vermelho';r.pref={opts:PREF.santos,def:mart?2:0,nota:'Memória em Tempo Comum: pode usar prefácio dos Santos.'}}
+  }
+  if(ex.ben)r.ben={opts:ex.ben,def:0}; else if(g==='M'&&T!=='tc')r.ben=r.ben;
+  if(g==='M'){r.avisos.push('Memória: a bênção segue o tempo. Se preferir, "Na festa de um Santo" (p. 587).');r.avisos.push('Se o formulário do santo trouxer só a coleta, marque também o Comum indicado.')}
+  if(ex.soColeta)r.avisos.push('Confirmado: este formulário só tem a coleta; as demais orações estão no Comum.');
+  r.hint='Próprio dos Santos';
+  return r;
+}
+
+/* ---------- páginas e fitas ---------- */
+const pageOf=f=>{if(!f)return {p:null};const u=PAG[f.key];return u?{p:u,src:'seu'}:{p:f.page,src:f.src}};
+function oeChoice(k){return OE.find(o=>o.id===(ESC[k]&&ESC[k].oe))||null}
+function prefChoice(r,k){const oe=oeChoice(k);if(oe&&oe.lock)return {...oe.pref,oe:true};
+  const i=(ESC[k]&&ESC[k].pref!=null)?ESC[k].pref:r.pref.def;return r.pref.opts[i]||r.pref.opts[0]||null}
+function benChoice(r,k){const i=(ESC[k]&&ESC[k].ben!=null)?ESC[k].ben:r.ben.def;return r.ben.opts[i]||r.ben.opts[0]||null}
+function ribbons(r,k){
+  const L=[];const f=pageOf(r.form);
+  L.push({id:'form',t:r.form.label.startsWith('Próprio')?'Próprio dos Santos':'Formulário do dia',n:'Coleta, sobre as oferendas e depois da comunhão: a mesma fita nos 3 momentos.',page:f.p,src:f.src,form:r.form});
+  if(r.comum)L.push({id:'comum',t:'Comum dos santos',n:r.comum.label+(r.comum.soColeta?' — necessário (o formulário só tem a coleta).':' — confirme no formulário se falta alguma oração.'),page:null,custom:'comum-'+iso(r.data)});
+  L.push({id:'ord',t:'Ordinário (reserva)',n:'Ritos iniciais. O padre costuma fazer de cor; serve se ele pedir outra fórmula ou monição.',page:430,src:'índice'});
+  const pc=prefChoice(r,k);
+  L.push({id:'pref',t:'Prefácio',n:pc?pc.l+(pc.oe?' — prefácio da própria Oração Eucarística escolhida.':''):'—',page:pc?pc.p:null,src:'índice'});
+  const bc=benChoice(r,k);
+  L.push({id:'ben',t:'Bênção final',n:bc?bc.l+'. Use se o padre pedir a bênção solene.':'—',page:bc?bc.p:null,src:'índice'});
+  return L.map((x,i)=>({...x,fita:i+1}));
+}
+
+/* ---------- render: marcar ---------- */
+const COR={roxo:'#5b2a82',rosa:'#cf6a93',branco:'#c9a24b',verde:'#2f6b3a',vermelho:'#a3262a'};
+function pgBlock(x){
+  if(x.page)return `<div class="pg">${x.page}<small>${x.src==='seu'?'SUA CALIBRAÇÃO':x.src==='folheto'?'FOLHETO ✓':x.src==='foto'?'CONFERIDO ✓':'ÍNDICE ✓'}</small></div>`;
+  return `<div class="pg" style="font-size:1rem;color:var(--wine)">calibrar<small>PÁGINA A CONFERIR</small></div>`;
+}
+function calBox(x){
+  if(x.page)return '';
+  const key=x.form?x.form.key:x.custom;
+  return `<div class="cal"><input type="number" min="1" max="1260" placeholder="página" id="c-${key}"><button class="btn pri" data-save="${key}">Salvar</button></div><p style="margin:4px 0 0;font-size:.8rem;color:var(--mut)">${x.form&&x.form.label?'Abra o índice do missal, ache a página e salve: vale também para outros dias que usam o mesmo formulário.':'Anote a página do Comum quando achar.'}</p>`;
+}
+function renderMarcar(r,k){
+  const rb=ribbons(r,k),done=DONE[k]||{},oe=oeChoice(k)||OE[2];
+  const chosenOE=ESC[k]&&ESC[k].oe;
+  const o=oeChoice(k);
+  let h=`<section class="card hero full" style="--lit:${COR[r.cor]||'#a8832f'}">
+   <div class="sub">${cap(PT_DOW[dow(r.data)])}, ${r.data.getUTCDate()} de ${PT_MON[r.data.getUTCMonth()]} de ${r.data.getUTCFullYear()} · ${r.tempo}</div>
+   <h3>${r.titulo}</h3>
+   <div class="chips"><span class="chip"><b></b>Cor: ${r.cor}</span><span class="chip">${r.kind}</span><span class="chip">Glória: ${r.gloria?'sim':'não'}</span><span class="chip">Creio: ${r.creio?'sim':'não'}</span><span class="chip">Ano ${r.ano}${dow(r.data)===0?'':' · Ciclo '+r.ciclo}</span></div>
+  </section>`;
+  if(r.avisos.length||r.opcao){h+=`<section class="card full"><h2>Avisos</h2>`+r.avisos.map(a=>`<div class="aviso">${a}</div>`).join('')+'</section>'}
+  h+=`<section class="card"><h2>Fitas, na ordem de uso</h2>`;
+  rb.forEach(x=>{h+=`<div class="fita"><div><div class="rib">${x.fita}</div></div><div><h4>${x.t}</h4><p>${x.n}</p>${calBox(x)}<label class="ck"><input type="checkbox" data-ck="${x.id}" ${done[x.id]?'checked':''}> já marquei</label></div>${pgBlock(x)}</div>`});
+  h+=`<p class="foot">Dica: deixe as fitas para fora na ordem de uso (a 1ª mais acima). Use a fita só para sinalizar e abra com o dedo entre as folhas.</p></section>`;
+  const oeP=o?o.p:null;
+  h+=`<section class="card"><h2>Etiquetas (sem fita)</h2>
+   <div class="fita"><div><div class="rib et">OE</div></div><div><h4>${o?o.l:'Oração Eucarística'}</h4><p>${o?'Etiqueta da oração escolhida.':'Pergunte ao padre qual vai usar e escolha abaixo.'} Nunca puxe a folha pela etiqueta.</p></div>${oeP?`<div class="pg">${oeP}<small>ÍNDICE ✓</small></div>`:'<div class="pg" style="font-size:1rem">a definir</div>'}</div>
+   <div class="fita"><div><div class="rib et">RC</div></div><div><h4>Rito da comunhão</h4><p>Última etiqueta; é a segunda abaixo da etiqueta da OE III.</p></div><div class="pg">569<small>CONFERIDO ✓</small></div></div>
+   <h2 style="margin-top:12px">Perguntar ao padre</h2>
+   <label>Oração Eucarística<br><select id="sel-oe"><option value="">— escolher —</option>${OE.map(x=>`<option value="${x.id}" ${chosenOE===x.id?'selected':''}>${x.l} (p. ${x.p})</option>`).join('')}</select></label>
+   <div style="height:8px"></div>
+   <label>Prefácio<br><select id="sel-pref" ${o&&o.lock?'disabled':''}>${r.pref.opts.map((x,i)=>`<option value="${i}" ${((ESC[k]&&ESC[k].pref!=null)?ESC[k].pref:r.pref.def)===i?'selected':''}>${x.l} (p. ${x.p})</option>`).join('')}</select></label>
+   ${r.pref.nota?`<p class="foot">${r.pref.nota}</p>`:''}
+   ${o&&o.lock?'<div class="aviso w">Esta Oração Eucarística tem prefácio próprio e obrigatório: não use o prefácio do dia. A fita do prefácio já aponta para ele.</div>':''}
+   ${o&&o.id==='II'?'<div class="aviso">A OE II pede, de preferência, o seu prefácio próprio (p. 514/536).</div>':''}
+   <div style="height:8px"></div>
+   <label>Bênção final<br><select id="sel-ben">${r.ben.opts.map((x,i)=>`<option value="${i}" ${((ESC[k]&&ESC[k].ben!=null)?ESC[k].ben:r.ben.def)===i?'selected':''}>${x.l} (p. ${x.p})</option>`).join('')}${r.ben.opts.length<2?`<option disabled>—</option>`:''}</select></label>
+  </section>`;
+  if(r.opcao)h+=`<section class="card"><h2>Opção do padre</h2><div class="fita"><div><div class="rib" style="background:#7a6a3a">+</div></div><div><h4>${r.opcao.nome}</h4><p>Memória facultativa. ${r.opcao.comum?'Comum: '+r.opcao.comum+'.':''}</p></div><div class="pg">${r.opcao.page}<small>ÍNDICE ✓</small></div></div></section>`;
+  return h;
+}
+
+/* ---------- render: durante a missa ---------- */
+function renderMissa(r,k){
+  const rb=ribbons(r,k),g=id=>rb.find(x=>x.id===id),st=STEP[k]||{},o=oeChoice(k);
+  const pg=x=>x&&x.page?`p. ${x.page}`:'calibrar';
+  const S=[
+   ['Ritos iniciais','Sem livro (o padre costuma fazer de cor). Missal pronto no suporte. Reserva: Ordinário p. 430.',`fita ${g('ord').fita}`],
+   ['Oremos · Coleta','Abra no "Oremos" e apresente à esquerda do padre, na altura da leitura.',`fita ${g('form').fita} · ${pg(g('form'))}`],
+   ['Oração sobre as oferendas','Volte à mesma fita do formulário.',`fita ${g('form').fita} · ${pg(g('form'))}`],
+   ['Prefácio','Alguns segundos para passar da oferendas ao prefácio. Confira se é o do tema do dia.',`fita ${g('pref').fita} · ${pg(g('pref'))}`],
+   ['Oração Eucarística','Pela etiqueta, com o dedo entre as folhas. Acompanhe em silêncio e vire a folha sem interromper.',o?`${o.l} · p. ${o.p}`:'definir com o padre'],
+   ['Rito da comunhão','Etiqueta (2ª abaixo da OE III). Depois, pode retirar o missal.','etiqueta · p. 569'],
+   ['Oração depois da comunhão','Volte à fita do formulário.',`fita ${g('form').fita} · ${pg(g('form'))}`],
+   ['Bênção final','Se o padre pedir a solene.',`fita ${g('ben').fita} · ${pg(g('ben'))}`]];
+  return `<section class="card full"><h2>${r.titulo} · toque para riscar o que já passou</h2>`+S.map((s,i)=>`<div class="step ${st[i]?'done':''}" data-st="${i}"><div class="n">${i+1}</div><div><h4>${s[0]}</h4><p>${s[1]}</p></div><div class="pg" style="font-size:1rem">${s[2]}</div></div>`).join('')+`<button class="btn" id="zera">Reiniciar</button></section>
+  <section class="card full"><h2>Como apresentar o livro</h2><p>À esquerda de quem lê, na altura ideal de leitura do padre; postura reta e segura; fita fora da frente da oração; sem deixar as folhas passarem. Braço de mais força sustenta o peso; o outro apoia.</p></section>`;
+}
+
+/* ---------- render: semana ---------- */
+function renderSemana(dt){
+  let h='<section class="card full"><h2>Próximos 7 dias · toque para abrir</h2>';
+  for(let i=0;i<7;i++){const x=addDays(dt,i),r=describe(x),k=iso(x),f=pageOf(r.form),pc=prefChoice(r,k),bc=benChoice(r,k);
+    h+=`<div class="dia" data-go="${k}"><i style="background:${COR[r.cor]}"></i><div><b>${cap(PT_DOW[dow(x)]).slice(0,3)} ${x.getUTCDate()}/${x.getUTCMonth()+1}</b> · ${r.titulo}<br><span>${r.kind} · ${r.cor}</span></div><span style="text-align:right">form. ${f.p||'?'}<br>pref. ${pc?pc.p:'?'} · bên. ${bc?bc.p:'?'}</span></div>`}
+  return h+'</section>';
+}
+
+/* ---------- render: dados ---------- */
+function renderDados(){
+  const ents=Object.entries(PAG);
+  return `<section class="card"><h2>Páginas que você calibrou</h2>${ents.length?ents.map(([k,v])=>`<div class="row"><b>${k}</b> → p. ${v} <button class="btn" data-del="${k}">remover</button></div>`).join(''):'<p class="foot">Nenhuma ainda. Quando o app mostrar "calibrar", salve a página e ela fica gravada neste aparelho.</p>'}</section>
+  <section class="card"><h2>Copiar / restaurar dados</h2><textarea id="bk">${JSON.stringify({pag:PAG,esc:ESC})}</textarea><div class="row" style="margin-top:6px"><button class="btn" id="cp">Copiar</button><button class="btn pri" id="rs">Restaurar do texto</button></div></section>
+  <section class="card full"><h2>Fontes e limites desta versão</h2><p class="foot">Páginas marcadas ✓ vieram do índice, das fotos e dos folhetos conferidos com o seu Missal Romano, 3ª edição típica (Edições CNBB, 2023). Esta versão cobre bem o Advento e o Natal; nos demais tempos ela calcula a celebração, a cor, o Glória/Creio, os prefácios e as bênçãos, mas pede que você calibre a página do formulário do dia. O santoral cobre dezembro, janeiro e as principais solenidades e festas. Os textos das orações não são reproduzidos: o app só aponta as páginas do livro.</p></section>`;
+}
+
+/* ---------- controle ---------- */
+let cur=new Date(); const local=()=>new Date(cur.toLocaleDateString('en-CA')+'T00:00:00Z');
+let day=D(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
+function draw(){
+  const r=describe(day),k=iso(day);
+  $('#dt').value=k;
+  $('#v-marcar').innerHTML=renderMarcar(r,k);
+  $('#v-missa').innerHTML=renderMissa(r,k);
+  $('#v-semana').innerHTML=renderSemana(day);
+  $('#v-dados').innerHTML=renderDados();
+  wire(r,k);
+}
+function wire(r,k){
+  document.querySelectorAll('[data-ck]').forEach(e=>e.onchange=()=>{DONE[k]=DONE[k]||{};DONE[k][e.dataset.ck]=e.checked;LS.set('mm_done',DONE)});
+  document.querySelectorAll('[data-save]').forEach(b=>b.onclick=()=>{const v=parseInt(document.getElementById('c-'+b.dataset.save).value,10);if(v>0&&v<1300){PAG[b.dataset.save]=v;LS.set('mm_pag',PAG);draw()}});
+  const set=(f,v)=>{ESC[k]=ESC[k]||{};ESC[k][f]=v;LS.set('mm_esc',ESC);draw()};
+  $('#sel-oe').onchange=e=>set('oe',e.target.value||null);
+  $('#sel-pref').onchange=e=>set('pref',parseInt(e.target.value,10));
+  $('#sel-ben').onchange=e=>set('ben',parseInt(e.target.value,10));
+  document.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>{STEP[k]=STEP[k]||{};STEP[k][e.dataset.st]=!STEP[k][e.dataset.st];LS.set('mm_step',STEP);draw();show('missa')});
+  const z=$('#zera');if(z)z.onclick=()=>{STEP[k]={};LS.set('mm_step',STEP);draw();show('missa')};
+  document.querySelectorAll('[data-go]').forEach(e=>e.onclick=()=>{day=new Date(e.dataset.go+'T00:00:00Z');draw();show('marcar')});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{delete PAG[b.dataset.del];LS.set('mm_pag',PAG);draw();show('dados')});
+  const cp=$('#cp');if(cp)cp.onclick=()=>{const t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}};
+  const rs=$('#rs');if(rs)rs.onclick=()=>{try{const o=JSON.parse($('#bk').value);PAG=o.pag||{};ESC=o.esc||{};LS.set('mm_pag',PAG);LS.set('mm_esc',ESC);draw();show('dados')}catch(e){alert}};
+}
+function show(t){document.querySelectorAll('main').forEach(m=>m.classList.toggle('hide',m.id!=='v-'+t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.t));
+$('#dt').onchange=e=>{if(e.target.value){day=new Date(e.target.value+'T00:00:00Z');draw()}};
+$('#prev').onclick=()=>{day=addDays(day,-1);draw()};
+$('#next').onclick=()=>{day=addDays(day,1);draw()};
+const nowD=()=>{const n=new Date();return D(n.getFullYear(),n.getMonth()+1,n.getDate())};
+$('#hoje').onclick=()=>{day=nowD();draw()};
+$('#amanha').onclick=()=>{day=addDays(nowD(),1);draw()};
+draw();
+</script>
+</body>
+</html>
