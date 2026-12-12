@@ -60,6 +60,8 @@ label.ck{display:flex;gap:6px;align-items:center;font-size:.85rem;color:var(--mu
 .dia i{width:12px;height:12px;border-radius:50%;display:block}
 .dia span{font-size:.8rem;color:var(--mut)}
 .hide{display:none!important}
+.lit .lt{margin:6px 0;color:var(--wine)}.lbody p{margin:.6em 0;line-height:1.55}.refrao{border-left:4px solid var(--gold);padding-left:10px;margin:8px 0}
+a.btn{display:inline-block}
 textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
 .foot{font-size:.8rem;color:var(--mut)}
 </style>
@@ -77,6 +79,7 @@ textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);col
   <div class="tabs">
     <button class="tab on" data-t="marcar">Marcar</button>
     <button class="tab" data-t="missa">Durante a missa</button>
+    <button class="tab" data-t="lit">Liturgia diária</button>
     <button class="tab" data-t="semana">Semana</button>
     <button class="tab" data-t="dados">Dados</button>
   </div>
@@ -84,6 +87,7 @@ textarea{width:100%;min-height:90px;font:12px monospace;background:var(--bg);col
 
 <main id="v-marcar"></main>
 <main id="v-missa" class="hide"></main>
+<main id="v-lit" class="hide"></main>
 <main id="v-semana" class="hide"></main>
 <main id="v-dados" class="hide"></main>
 
@@ -154,7 +158,7 @@ const SANT={
 '12-09':['São João Diego Cuauhtlatoatzin','m',874,'branco','Comum dos santos (p. 943)'],
 '12-10':['Nossa Senhora de Loreto','m',874,'branco','Comum da Bem-aventurada Virgem Maria (p. 892)'],
 '12-11':['São Dâmaso I, papa','m',875,'branco','Comum dos pastores (p. 921)'],
-'12-12':['Nossa Senhora de Guadalupe, Padroeira da América','m',875,'branco','Comum da Bem-aventurada Virgem Maria (p. 892)'],
+'12-12':['Nossa Senhora de Guadalupe, Padroeira da América','F',875,'branco',null,{pref:[P('Maria I — Maternidade de Maria',493),P('Maria II',494),P('Maria III',495),P('Maria IV',496),P('Maria V',497)],ben:[BEN.maria]}],
 '12-13':['Santa Luzia, virgem e mártir','M',877,'vermelho','Comum dos mártires, "para uma virgem mártir" (indicado no formulário)',{soColeta:1}],
 '12-14':['São João da Cruz, presbítero e doutor da Igreja','M',877,'branco','Comum dos doutores (p. 936)'],
 '12-21':['São Pedro Canísio, presbítero e doutor da Igreja','m',878,'branco','Comum dos doutores (p. 936)'],
@@ -385,21 +389,60 @@ function renderDados(){
   <section class="card full"><h2>Fontes e limites desta versão</h2><p class="foot">Páginas marcadas ✓ vieram do índice, das fotos e dos folhetos conferidos com o seu Missal Romano, 3ª edição típica (Edições CNBB, 2023). Esta versão cobre bem o Advento e o Natal; nos demais tempos ela calcula a celebração, a cor, o Glória/Creio, os prefácios e as bênçãos, mas pede que você calibre a página do formulário do dia. O santoral cobre dezembro, janeiro e as principais solenidades e festas. Os textos das orações não são reproduzidos: o app só aponta as páginas do livro.</p></section>`;
 }
 
+/* ---------- liturgia diária (busca online, guarda no aparelho) ---------- */
+const esc=t=>String(t==null?'':t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const paras=t=>esc(t).split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${x}</p>`).join('');
+let LITTOK=0, LITSZ=LS.get('mm_litsz',1.15);
+async function loadLit(dt){
+  const k=iso(dt),c=LS.get('mm_lit_'+k,null);if(c)return c;
+  const [y,m,d]=k.split('-');
+  const r=await fetch(`https://liturgia.up.railway.app/v2/?dia=${+d}&mes=${+m}&ano=${y}`);
+  if(!r.ok)throw new Error('http');
+  const j=await r.json();if(!j||!j.leituras)throw new Error('vazio');
+  LS.set('mm_lit_'+k,j);return j;
+}
+function litBlock(tit,arr,salmo){
+  if(!arr||!arr.length)return '';
+  return arr.map(x=>`<section class="card lit"><h2>${tit}${x.referencia?' · '+esc(x.referencia):''}</h2>${x.titulo?`<h4 class="lt">${esc(x.titulo)}</h4>`:''}${salmo&&x.refrao?`<p class="refrao"><b>${esc(x.refrao)}</b></p>`:''}<div class="lbody" style="font-size:${LITSZ}rem">${paras(x.texto)}</div></section>`).join('');
+}
+async function drawLit(r){
+  const box=$('#v-lit'),tok=++LITTOK,ld=r.litDate||r.data,k=iso(ld);
+  const head=`<section class="card full"><div class="row" style="justify-content:space-between"><div><h2>Liturgia diária · ${cap(PT_DOW[dow(ld)])}, ${ld.getUTCDate()} de ${PT_MON[ld.getUTCMonth()]}</h2>${r.vig?'<p class="foot" style="margin:0">Sábado à noite: leituras do domingo.</p>':''}</div><div class="row"><button class="btn" id="az-">A−</button><button class="btn" id="az+">A+</button></div></div></section>`;
+  box.innerHTML=head+`<section class="card full"><p>Carregando as leituras…</p></section>`;
+  const sz=d=>{LITSZ=Math.min(1.8,Math.max(.9,LITSZ+d));LS.set('mm_litsz',LITSZ);drawLit(r)};
+  $('#az-').onclick=()=>sz(-.1);$('#az+').onclick=()=>sz(.1);
+  try{
+    const j=await loadLit(ld);if(tok!==LITTOK)return;
+    const L=j.leituras||{},a=j.antifonas||{};
+    box.innerHTML=head+`<section class="card full"><h3 style="margin:0">${esc(j.liturgia||'')}</h3><div class="chips" style="margin-top:6px"><span class="chip">Cor: ${esc(j.cor||'')}</span><span class="chip">Fonte: Canção Nova</span></div></section>`
+      +litBlock('1ª Leitura',L.primeiraLeitura)+litBlock('Salmo',L.salmo,true)+litBlock('2ª Leitura',L.segundaLeitura)+litBlock('Evangelho',L.evangelho)
+      +((a.entrada||a.comunhao)?`<section class="card full"><h2>Antífonas</h2>${a.entrada?`<h4 class="lt">Entrada</h4><div class="lbody">${paras(a.entrada)}</div>`:''}${a.comunhao?`<h4 class="lt">Comunhão</h4><div class="lbody">${paras(a.comunhao)}</div>`:''}</section>`:'')
+      +`<section class="card full"><p class="foot">Texto da liturgia obtido online e guardado neste aparelho para uso sem internet. Confira sempre com o lecionário e a CNBB.</p></section>`;
+    $('#az-').onclick=()=>sz(-.1);$('#az+').onclick=()=>sz(.1);
+  }catch(e){
+    if(tok!==LITTOK)return;
+    const [y,m,d]=k.split('-');
+    box.innerHTML=head+`<section class="card full"><p><b>Não consegui buscar as leituras agora.</b> Sem internet, ou o serviço está fora do ar. Quando já tiver aberto o dia com internet, ele fica guardado.</p><div class="row"><button class="btn pri" id="lit-r">Tentar de novo</button><a class="btn" href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Abrir Canção Nova</a><a class="btn" href="https://www.cnbb.org.br/liturgia-diaria/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">Abrir CNBB</a></div></section>`;
+    $('#lit-r').onclick=()=>drawLit(r);
+  }
+}
+
 /* ---------- controle ---------- */
 let cur=new Date(); const local=()=>new Date(cur.toLocaleDateString('en-CA')+'T00:00:00Z');
 let day=D(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
 let CFG=LS.get('mm_cfg',{vig:true,dias:{}});
 const isVig=(dt)=>dow(dt)===6&&((CFG.dias&&CFG.dias[iso(dt)]!=null)?CFG.dias[iso(dt)]:CFG.vig!==false);
 function descDia(dt){
-  if(isVig(dt)){const r=describe(addDays(dt,1));r.data=dt;r.vig=true;
+  if(isVig(dt)){const r=describe(addDays(dt,1));r.data=dt;r.vig=true;r.litDate=addDays(dt,1);
     r.avisos.unshift('Sábado à noite (após as 17h): missa vespertina do domingo, com o formulário, o Glória e o Creio do domingo. Para missa de dia de semana, desligue a opção abaixo.');return r}
-  const r=describe(dt);r.vig=false;return r}
+  const r=describe(dt);r.vig=false;r.litDate=dt;return r}
 function draw(){
   const r=descDia(day),k=iso(day);
   $('#dt').value=k;
   $('#v-marcar').innerHTML=renderMarcar(r,k);
   $('#v-missa').innerHTML=renderMissa(r,k);
   $('#v-semana').innerHTML=renderSemana(day);
+  drawLit(r);
   $('#v-dados').innerHTML=renderDados();
   wire(r,k);
 }
