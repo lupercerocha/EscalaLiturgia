@@ -433,15 +433,16 @@ let LITTOK=0, LITSZ=LS.get('mm_litsz',1.15);
 async function loadLit(dt){
   const k=iso(dt),c=LS.get('mm_lit_'+k,null);if(c)return c;
   const [y,m,d]=k.split('-');
-  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
-  let j;
-  try{
-    const r=await fetch(`https://liturgia.up.railway.app/v2/?dia=${+d}&mes=${+m}&ano=${y}`,{signal:ac.signal});
-    if(!r.ok)throw new Error('HTTP '+r.status);
-    j=await r.json();
-  }catch(e){throw new Error(e&&e.name==='AbortError'?'Tempo esgotado (12 s)':(e&&e.message)||'falha de rede')}
-  finally{clearTimeout(tm)}
-  if(!j||!j.leituras)throw new Error('resposta vazia');
+  const tenta=async url=>{
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+    try{const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j||!j.leituras)throw new Error('resposta vazia');return j}
+    catch(e){throw new Error(e&&e.name==='AbortError'?'tempo esgotado':(e&&e.message)||'falha de rede')}
+    finally{clearTimeout(tm)}
+  };
+  const fontes=[`liturgia/${k}.json`,`https://liturgia.up.railway.app/v2/?dia=${+d}&mes=${+m}&ano=${y}`];
+  let j=null,erros=[];
+  for(const u of fontes){try{j=await tenta(u);break}catch(e){erros.push((u.startsWith('http')?'online':'local')+': '+e.message)}}
+  if(!j)throw new Error(erros.join(' · '));
   LS.set('mm_lit_'+k,j);return j;
 }
 function litBlock(tit,arr,salmo){
